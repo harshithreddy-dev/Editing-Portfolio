@@ -1,0 +1,5 @@
+[
+  {"name":"{{CLIENT_NAME}}","channel":"{{CHANNEL_NAME}}","channelUrl":"{{URL}}","avatar":"{{PATH}}","quote":"{{REAL_QUOTE_FROM_CLIENT}}","workedOn":"{{WHAT_I_DID}}","result":"{{OPTIONAL_REAL_METRIC}}","screenshot":"{{OPTIONAL_CHAT_SCREENSHOT_PATH}}","videoRef":"{{FILE_FROM_PORTFOLIO}}"},
+  {"name":"{{CLIENT_NAME}}","channel":"{{CHANNEL_NAME}}","channelUrl":"{{URL}}","avatar":"{{PATH}}","quote":"{{REAL_QUOTE_FROM_CLIENT}}","workedOn":"{{WHAT_I_DID}}","result":"{{OPTIONAL_REAL_METRIC}}","screenshot":"{{OPTIONAL_CHAT_SCREENSHOT_PATH}}","videoRef":"{{FILE_FROM_PORTFOLIO}}"},
+  {"name":"{{CLIENT_NAME}}","channel":"{{CHANNEL_NAME}}","channelUrl":"{{URL}}","avatar":"{{PATH}}","quote":"{{REAL_QUOTE_FROM_CLIENT}}","workedOn":"{{WHAT_I_DID}}","result":"{{OPTIONAL_REAL_METRIC}}","screenshot":"{{OPTIONAL_CHAT_SCREENSHOT_PATH}}","videoRef":"{{FILE_FROM_PORTFOLIO}}"}
+]

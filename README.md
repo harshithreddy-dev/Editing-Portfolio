@@ -1,0 +1,76 @@
+# Harshith's portfolio
+
+Vite + vanilla JavaScript. Built in `C:\Portfolio` around the eight original edits and Harshith's portrait. Static output works on Vercel or Sites. GSAP/ScrollTrigger handles word reveals; Lenis handles smooth scrolling. Three.js is dynamically loaded only for desktop hero visitors without reduced-motion or data-saving preferences. Mobile uses the static film strip.
+
+## Run
+
+Requires Node.js 20.19+ or 22.12+.
+
+```powershell
+cd C:\Portfolio
+npm install
+npm run dev
+```
+
+Open the Local URL printed by Vite. `npm run build` creates `dist`; `npm run preview` serves that production build. Original videos in the project root are ignored by Git and never shipped. All shipped assets live in `public/media`.
+
+## The supplied edits
+
+| Original | Gallery title | Category |
+| --- | --- | --- |
+| IRONMAN-FINAL.mp4 | Iron Man | Marvel |
+| TonyStark-Final.mp4 | The mind of Tony Stark | Marvel |
+| Wanda.mp4 | The Scarlet Witch | Marvel |
+| Dr Strange.mp4 | Doctor Strange | Marvel |
+| Thor.mp4 | The God of Thunder | Marvel |
+| Tony&Banner.mp4 | Stark meets Banner | Marvel |
+| 90day-intro-final.mp4 | A new chapter | Lifestyle (provisional) |
+| BND x BKU.mp4 | BND × BKU | Film (confirmed by owner) |
+
+The originals contain landscape, square and portrait exports. Full playback and hover previews preserve their complete frames. Poster thumbnails and the hero use vertical crops; the 3D video texture uses a proportional crop and never stretches the image. Brand has an honest empty state until a Brand edit is supplied. Earth616Daily is a known client from the brief; individual file credits await confirmation and are not guessed.
+
+## Add or change edits
+
+For the supplied originals, `npm run media` generates a compressed H.264 MP4, VP9 WebM, selected poster WebP, four-second silent MP4 preview and portrait WebP. It uses bundled FFmpeg; no system install is needed. The script preserves original aspect ratios and limits output within 720 × 1280. Source files remain untouched. Two encodes run at a time with limited threads. Re-running skips existing videos, refreshes posters and preserves custom titles, categories, client credits, URLs and caption paths in `edits.json`.
+
+For a new original, add a record to `titles` in `scripts/prepare-media.mjs` and choose its poster timestamp. Run `npm run media`, then review `public/edits.json` and add confirmed client credits. Or encode new assets independently and append a record directly to `public/edits.json` with `id`, `title`, `category`, `duration` (seconds), `width`, `height`, `poster`, `mp4`, `webm`, `preview`, `client`, `clientUrl`, `original`, and optional `captions` (a local WebVTT path). Add a corresponding filter button if you introduce a new category.
+
+`node scripts/inspect-media.mjs` creates a local contact sheet in ignored `qa/` for poster selection. It is optional and never deployed.
+
+## Client Instagram pages
+
+When the owner provides a client's page, put the confirmed channel name in `client` and the complete HTTPS Instagram URL in `clientUrl` on **that client's edits**. The credit becomes a linked channel name automatically. Do not guess account handles, attribute personal edits to clients, or embed a live Instagram feed that adds tracking and slows the page. No Instagram pages were supplied at build time.
+
+## Testimonials
+
+`public/testimonials.json` contains exactly three placeholder records with the requested fields. Replace each with the client's exact, unedited words. Required for publication in the page: real `name`, `channel`, HTTPS `channelUrl`, a local `avatar` path such as `/clients/avatar.webp`, real `quote`, and a matching `videoRef` (edit ID or original filename). Supply the real `workedOn` description when available. Optional `result` and `screenshot` are omitted from the page if empty or still placeholders. Screenshot files belong in `public/clients`; use a local `/clients/...` path. Never commit private chat screenshots without permission.
+
+Unfilled or incomplete reviews are not rendered. The entire section disappears when no reviews are ready. Development shows a visible warning. Production never renders placeholder tokens or the development warning. Real reviews appear in three varied editorial rows, each paired with the actual matching video; no carousel or stars.
+
+## Contact
+
+Fill `public/site-config.json`:
+
+```json
+{
+  "whatsapp": "{{WHATSAPP_NUMBER}}",
+  "email": "{{EMAIL}}",
+  "instagram": "{{INSTAGRAM}}"
+}
+```
+
+Use the international WhatsApp number including country code, an email address, and a full HTTPS Instagram URL. Until supplied, WhatsApp links are marked unavailable and point visitors to the contact section; empty email/Instagram links are omitted. No invented contact details are used.
+
+## Accessibility and motion
+
+Keyboard focus, skip link, labelled native video controls, accessible filter state, modal focus restoration and Escape dismissal are included. Previews are always muted. Sound only starts after clicking an edit. Videos are lazy-loaded using IntersectionObserver. The hero stops while the modal is open or the page is hidden, and disposes WebGL resources when offscreen. Reduced motion disables animation and autoplay previews. To add closed captions, supply a real WebVTT transcript using each edit's `captions` field. No transcript was supplied; existing burned-in editorial captions remain in the videos.
+
+## Deploy to Vercel
+
+Import the project into Vercel, select Vite, set Build Command to `npm run build`, and Output Directory to `dist`. No environment variables or backend are needed. `vercel.json` includes these settings and asset caching. Commit processed media under `public/media`, not the large originals. Fill real contact data and review any client credits before sharing a public URL.
+
+Sites hosting metadata is in `.openai/hosting.json`; it does not affect Vercel. The Sites preview is owner-private by default.
+
+## Design and validation
+
+See `DESIGN.md` for the plan, wireframes and self-review. Local Lighthouse reports and media inspection artifacts are kept in ignored `qa/`. Run Lighthouse against a fresh production build rather than the Vite development server. Scores vary by device and hosting. See `QA.md` for the completed checks and known content gaps.

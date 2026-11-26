@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.sites-runtime/
+*.mp4
+*.jpeg
+desktop.ini
+qa/
+!public/media/*.mp4
+!public/media/*.jpeg

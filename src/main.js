@@ -1,0 +1,94 @@
+import './style.css';
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const filled = value => typeof value === 'string' && value.trim() && !value.includes('{{');
+const safeUrl = value => {try {const url=new URL(value);return ['https:','http:'].includes(url.protocol)?url.href:null}catch{return null}};
+const localPath = value => filled(value) && value.startsWith('/') && !value.startsWith('//') ? value : null;
+const esc = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const [edits, reviews, config] = await Promise.all(['edits','testimonials','site-config'].map(async name=>{const r=await fetch(`/${name}.json`);if(!r.ok)throw new Error(`Unable to load ${name}`);return r.json()}));
+const grid = document.querySelector('#work-grid');
+const formatTime = seconds => `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;
+
+function card(edit){
+ const article=document.createElement('article');article.className='work-card';article.dataset.category=edit.category;article.dataset.id=edit.id;
+ article.innerHTML=`<button class="video-frame" data-edit="${esc(edit.id)}"><img src="${esc(edit.poster)}" alt="Frame from ${esc(edit.title)}" loading="lazy" width="720" height="1280"><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-preview="${esc(edit.preview)}"></video><span class="tile-top"><span>${esc(edit.category)}</span><span>${formatTime(edit.duration)}</span></span><span class="tile-bottom">Watch edit <span class="mini-play" aria-hidden="true">▶</span></span></button><h3>${esc(edit.title)}</h3><p>${edit.client?(safeUrl(edit.clientUrl)?`<a href="${esc(safeUrl(edit.clientUrl))}" target="_blank" rel="noopener noreferrer">${esc(edit.client)}</a>`:esc(edit.client)):`${esc(edit.category)} edit`}</p>`;
+ return article;
+}
+edits.forEach(edit=>grid.append(card(edit)));
+function updateCount(){const count=[...grid.children].filter(c=>!c.hidden).length;document.querySelector('.work-count').textContent=`${count} ${count===1?'edit':'edits'} / sound on when you press play`;document.querySelector('.empty-work').hidden=count>0}
+updateCount();
+document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button))});
+ for(const article of grid.children){article.hidden=button.dataset.filter!=='All'&&article.dataset.category!==button.dataset.filter;if(article.hidden)stopPreview(article.querySelector('.video-frame'))}
+ updateCount();
+}));
+
+// The observer grants permission to fetch a preview; hover/focus actually starts it.
+const visiblePreviews=new WeakSet();
+const previewObserver=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting)visiblePreviews.add(entry.target);else{visiblePreviews.delete(entry.target);stopPreview(entry.target)}}},{threshold:.12});
+async function startPreview(frame){
+ if(reduced.matches||navigator.connection?.saveData||!visiblePreviews.has(frame)||dialog.open)return;
+ const video=frame.querySelector('video');if(!video)return;
+ if(!video.src)video.src=video.dataset.preview;
+ try{await video.play();if(frame.matches(':hover,:focus-visible'))frame.classList.add('previewing');else video.pause()}catch{}
+}
+function stopPreview(frame){if(!frame)return;frame.querySelector('video')?.pause();frame.classList.remove('previewing')}
+for(const frame of document.querySelectorAll('.video-frame')){
+ previewObserver.observe(frame);frame.addEventListener('pointerenter',()=>startPreview(frame));frame.addEventListener('pointerleave',()=>stopPreview(frame));frame.addEventListener('focus',()=>startPreview(frame));frame.addEventListener('blur',()=>stopPreview(frame));
+}
+
+const dialog=document.querySelector('#player-dialog');
+dialog.dataset.lenisPrevent='';
+const player=document.querySelector('#full-player');
+let lastTrigger;
+function openPlayer(edit,trigger){
+ lastTrigger=trigger;document.querySelectorAll('.video-frame').forEach(stopPreview);
+ document.querySelector('#player-title').textContent=edit.title;
+ document.querySelector('#player-category').textContent=edit.client?`${edit.category} / ${edit.client}`:edit.category;
+ player.replaceChildren();
+ for(const [src,type] of [[edit.mp4,'video/mp4'],[edit.webm,'video/webm']]){const source=document.createElement('source');source.src=src;source.type=type;player.append(source)}
+ if(localPath(edit.captions)){const track=document.createElement('track');track.kind='captions';track.src=edit.captions;track.srclang='en';track.label='English';track.default=true;player.append(track)}
+ player.poster=edit.poster;player.setAttribute('aria-label',`${edit.title}, ${edit.category} edit. Use controls to play with sound.`);player.muted=false;
+ dialog.showModal();document.body.style.overflow='hidden';window.dispatchEvent(new Event('portfolio:player-open'));player.load();player.play().catch(()=>{});
+}
+document.addEventListener('click',event=>{const button=event.target.closest('[data-edit]');if(!button)return;const edit=edits.find(e=>e.id===button.dataset.edit);if(edit)openPlayer(edit,button)});
+document.querySelector('#close-player').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()}});
+dialog.addEventListener('close',()=>{player.pause();player.removeAttribute('src');player.replaceChildren();player.load();document.body.style.overflow='';lastTrigger?.focus({preventScroll:true});window.dispatchEvent(new Event('portfolio:player-close'))});
+
+let missingReviews=0;
+for(const review of reviews){
+ const edit=edits.find(e=>e.id===review.videoRef||e.original===review.videoRef);
+ if(!filled(review.quote)||!filled(review.name)||!filled(review.channel)||!safeUrl(review.channelUrl)||!localPath(review.avatar)||!edit){missingReviews++;continue}
+ const piece=document.createElement('article');piece.className='review';
+ piece.innerHTML=`${card(edit).innerHTML}<div class="review-copy"><blockquote>“${esc(review.quote)}”</blockquote><a class="review-identity" href="${esc(safeUrl(review.channelUrl))}" target="_blank" rel="noopener noreferrer"><img src="${esc(localPath(review.avatar))}" alt="${esc(review.channel)} avatar" loading="lazy"><p>${esc(review.name)}<small>${esc(review.channel)}</small></p></a>${filled(review.workedOn)?`<p class="review-worked">${esc(review.workedOn)}</p>`:''}${filled(review.result)?`<p class="review-result">${esc(review.result)}</p>`:''}${localPath(review.screenshot)?`<details><summary>See the original message</summary><img src="${esc(localPath(review.screenshot))}" alt="Original client message" loading="lazy"></details>`:''}</div>`;
+ // card() includes text siblings; keep the paired video alone in the first column.
+ const video=piece.querySelector('.video-frame');piece.replaceChildren(video,piece.querySelector('.review-copy'));
+ document.querySelector('#review-list').append(piece);
+}
+document.querySelector('#testimonials').hidden=!document.querySelector('#review-list').children.length;
+
+const whatsapp=filled(config.whatsapp)?config.whatsapp.replace(/\D/g,''):'';
+document.querySelectorAll('.contact-whatsapp').forEach(link=>{
+ if(whatsapp.length>=8){link.href=`https://wa.me/${whatsapp}?text=${encodeURIComponent("Hey Harshith! I'd like to talk about an edit.")}`;link.target='_blank';link.rel='noopener noreferrer'}
+ else {link.setAttribute('aria-disabled','true');link.setAttribute('aria-label','Message me on WhatsApp — contact details coming soon');link.addEventListener('click',event=>{event.preventDefault();document.querySelector('#contact').scrollIntoView({behavior:reduced.matches?'instant':'smooth'})})}
+});
+const contactLinks=document.querySelector('#contact-links');
+if(filled(config.email)&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(config.email)){const link=document.createElement('a');link.href=`mailto:${config.email}`;link.textContent='Email me';contactLinks.append(link)}
+if(safeUrl(config.instagram)){const link=document.createElement('a');link.href=safeUrl(config.instagram);link.textContent='Instagram';link.target='_blank';link.rel='noopener noreferrer';contactLinks.append(link)}
+document.querySelector('#contact-pending').hidden=whatsapp.length>=8;
+if(import.meta.env.DEV&&(missingReviews||!whatsapp)){
+ const warning=document.createElement('aside');warning.className='dev-warning';warning.setAttribute('role','status');warning.textContent=`Development only: ${missingReviews} unfilled reviews hidden. ${!whatsapp?'Add your contact details in public/site-config.json. ':''}Lifestyle assignment is provisional. Add confirmed client credits and URLs in public/edits.json.`;document.querySelector('main').append(warning);
+}
+
+if(!reduced.matches){
+ const [{gsap},{ScrollTrigger},{default:Lenis}]=await Promise.all([import('gsap'),import('gsap/ScrollTrigger'),import('lenis')]);
+ gsap.registerPlugin(ScrollTrigger);
+ const lenis=new Lenis({duration:.9,anchors:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(time=>lenis.raf(time*1000));gsap.ticker.lagSmoothing(0);
+ dialog.addEventListener('close',()=>lenis.start());window.addEventListener('portfolio:player-open',()=>lenis.stop());
+ function words(element){const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);for(const node of nodes){const fragment=document.createDocumentFragment();node.textContent.split(/(\s+)/).forEach(word=>{if(!word.trim())fragment.append(document.createTextNode(word));else{const span=document.createElement('span');span.className='caption-word';span.style.display='inline-block';span.textContent=word;fragment.append(span)}});node.replaceWith(fragment)}return element.querySelectorAll('.caption-word')}
+ gsap.from(words(document.querySelector('h1')),{yPercent:65,opacity:0,duration:.4,stagger:.09,ease:'power2.out',delay:.12});
+ for(const title of document.querySelectorAll('.caption-heading')){gsap.from(words(title),{yPercent:35,opacity:0,duration:.35,stagger:.07,ease:'power2.out',scrollTrigger:{trigger:title,start:'top 92%',once:true}})}
+ // Mobile/data-saving visitors receive the same film strip as a lightweight poster composition.
+ if(innerWidth>700&&!navigator.connection?.saveData){const init=()=>import('./hero.js').then(({initHero})=>initHero(document.querySelector('.hero-stage'),edits,reduced)).catch(()=>{});if('requestIdleCallback'in window)requestIdleCallback(init,{timeout:2000});else setTimeout(init,800)}
+}
