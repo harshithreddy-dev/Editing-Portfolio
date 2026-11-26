@@ -32,7 +32,7 @@ for (const [filename,[id,title,category]] of Object.entries(titles)) {
  const seconds=duration?Number(duration[1])*3600+Number(duration[2])*60+Number(duration[3]):0;
  const dims=info.match(/Video:.*? (\d{3,5})x(\d{3,5})/);
  const saved=previous.get(id)||{};
- edits.push({id,title:saved.title||title,category:saved.category||category,categoryConfirmed:saved.categoryConfirmed??(category!=='Lifestyle'),client:saved.client||null,clientUrl:saved.clientUrl||null,original:filename,duration:Math.round(seconds),width:Number(dims?.[1]||1080),height:Number(dims?.[2]||1920),poster:`/media/${id}.webp`,thumbnail:saved.thumbnail||null,thumbnailSmall:saved.thumbnailSmall||null,mp4:`/media/${id}.mp4`,webm:`/media/${id}.webm`,preview:`/media/${id}-preview.mp4`,captions:saved.captions||null});
+ edits.push({id,title:saved.title||title,category:saved.category||category,categoryConfirmed:saved.categoryConfirmed??(category!=='Lifestyle'),client:saved.client||null,clientUrl:saved.clientUrl||null,original:filename,duration:Math.round(seconds),width:Number(dims?.[1]||1080),height:Number(dims?.[2]||1920),poster:`/media/${id}.webp`,thumbnail:saved.thumbnail||null,thumbnailSmall:saved.thumbnailSmall||null,thumbnailStyle:saved.thumbnailStyle||null,coverTitle:saved.coverTitle||null,coverAccent:saved.coverAccent||null,mp4:`/media/${id}.mp4`,webm:`/media/${id}.webm`,preview:`/media/${id}-preview.mp4`,captions:saved.captions||null});
 }
 await writeFile(path.join(root,'public/edits.json'),JSON.stringify(edits,null,2));
 await sharp(path.join(root,'Harshith.jpeg')).resize({width:900,withoutEnlargement:true}).webp({quality:85}).toFile(path.join(output,'harshith.webp'));

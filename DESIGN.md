@@ -1,5 +1,14 @@
 # Harshith — the caption is the signature
 
+## Cinematic edition — approved direction
+Replace illustrated covers with sharp frames from the actual original edits, re-framed for 9:16 without changing any video. Use the serif/condensed caption pairing as small poster typography, with a restrained yellow/lilac accent. Remove both floating video images and the WebGL film panel from the portrait area. Place any remaining chrome sculpture behind the portrait so the face stays completely clear.
+
+Light: a low-opacity lilac/cobalt ambient glow behind the entire page, soft light around the portrait and glass navigation, luminous card edges on interaction. Keep all lighting outside video pixels; no blur or filter on playback.
+
+Motion: a short five-blade editing-shutter transition for deliberate section navigation; cover frames unfold like a contact sheet; the player opens through a horizontal aperture; the blue breakdown expands from a rounded viewport as it scrolls into view. Headline words still follow the signature caption rhythm. Keep scenes brief, avoid repetitive section fades, respect reduced motion and the pause control, and never block keyboard navigation.
+
+Self-review: remove the extra orbit outline around the face now that a glow provides the framing. Keep the glow subtle enough to preserve dark-room contrast. Use real high-resolution still extraction and separate responsive WebP covers; preserve all 33 video files byte-for-byte.
+
 ## Second edition — personal, playful, polished
 The owner's new direction takes priority over the first edition's restrained motion plan. Put the portrait in the opening screen and introduce Harshith before any project gallery. Keep the real caption typography, but add a lilac (`#C7B6F8`) surface, chrome forms and soft sculptural depth. Retain charcoal, chalk, caption yellow and playback blue. No new photos, invented claims or testimonial text.
 

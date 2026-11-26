@@ -1,5 +1,17 @@
 # Build review
 
+## Cinematic glow edition — 26 November 2026
+
+Replaced the active comic covers with 16 responsive WebP still assets extracted from the original edits, with deliberate 9:16 focal crops and native serif/condensed poster typography. Removed both floating edit images and the WebGL video plane from the portrait. The hero contains one portrait image, no floating edit elements and no hero video; remaining chrome sculptures render behind the photo. Added low-opacity lilac/cobalt ambient light and soft edge glows without filtering video.
+
+New motion: five-blade editing shutters for deliberate section navigation, an unfolding contact-sheet entrance, a horizontal aperture for the native player, and a rounded viewport expansion for the breakdown. Shutters release their compositing layers after use. Phone visitors get immediate content and lightweight caption entrances, then the full choreography initializes on scroll/tap/key intent. System reduced motion and the pause control keep the content readable and navigation usable.
+
+Final production build and asset checks pass. Local mobile Lighthouse: **100 performance, 100 accessibility, 100 best practices, 100 SEO**, with **20ms total blocking time** (`qa/lighthouse-cinematic-mobile.json`). Initial eager choreography setup was revised after a slower audit; the final run uses the completed production bundle. Scores can vary by device and hosting.
+
+Reviewed desktop and 360px mobile screenshots. Confirmed full face visibility, no edit frames around the face, no horizontal overflow, shutter completion/hidden state, correct 100px mobile section offset, rapid Film → All filter recovery (all eight cards opacity 1 and fully unclipped), pause/resume, and native video playback through the aperture. Player reported readyState 4, unmuted and playing, with CSS `filter: none` and the unchanged MP4 URL. Browser error logs were empty.
+
+SHA-256 comparison confirmed all **33 original/processed/preview/hero video files remain byte-identical** to before this update. Only still images, metadata, styling and interaction code changed.
+
 ## Comic thumbnail update — 26 November 2026
 
 Added eight separate comic illustrations, generated with the built-in ImageGen tool. Each ships as 720 × 1280 and 360 × 640 WebP covers in `public/media/comic-v1`, with responsive selection. Prompts are recorded in `docs/comic-thumbnail-prompts.json`. A clean character portrait was used for each of the two armor concepts after the generator rejected those concepts. Original frame posters remain available to the player.

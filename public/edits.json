@@ -15,8 +15,14 @@
     "webm": "/media/iron-man.webm",
     "preview": "/media/iron-man-preview.mp4",
     "captions": null,
-    "thumbnail": "/media/comic-v1/iron-man.webp",
-    "thumbnailSmall": "/media/comic-v1/iron-man-360.webp"
+    "thumbnail": "/media/cinematic-v1/iron-man.webp",
+    "thumbnailSmall": "/media/cinematic-v1/iron-man-360.webp",
+    "thumbnailStyle": "cinematic",
+    "coverTitle": {
+      "lead": "Iron",
+      "emphasis": "Man"
+    },
+    "coverAccent": "#F5D547"
   },
   {
     "id": "tony-stark",
@@ -34,8 +40,14 @@
     "webm": "/media/tony-stark.webm",
     "preview": "/media/tony-stark-preview.mp4",
     "captions": null,
-    "thumbnail": "/media/comic-v1/tony-stark.webp",
-    "thumbnailSmall": "/media/comic-v1/tony-stark-360.webp"
+    "thumbnail": "/media/cinematic-v1/tony-stark.webp",
+    "thumbnailSmall": "/media/cinematic-v1/tony-stark-360.webp",
+    "thumbnailStyle": "cinematic",
+    "coverTitle": {
+      "lead": "The mind of",
+      "emphasis": "Tony Stark"
+    },
+    "coverAccent": "#C7B6F8"
   },
   {
     "id": "wanda",
@@ -53,8 +65,14 @@
     "webm": "/media/wanda.webm",
     "preview": "/media/wanda-preview.mp4",
     "captions": null,
-    "thumbnail": "/media/comic-v1/wanda.webp",
-    "thumbnailSmall": "/media/comic-v1/wanda-360.webp"
+    "thumbnail": "/media/cinematic-v1/wanda.webp",
+    "thumbnailSmall": "/media/cinematic-v1/wanda-360.webp",
+    "thumbnailStyle": "cinematic",
+    "coverTitle": {
+      "lead": "The Scarlet",
+      "emphasis": "Witch"
+    },
+    "coverAccent": "#F5D547"
   },
   {
     "id": "dr-strange",
@@ -72,8 +90,14 @@
     "webm": "/media/dr-strange.webm",
     "preview": "/media/dr-strange-preview.mp4",
     "captions": null,
-    "thumbnail": "/media/comic-v1/dr-strange.webp",
-    "thumbnailSmall": "/media/comic-v1/dr-strange-360.webp"
+    "thumbnail": "/media/cinematic-v1/dr-strange.webp",
+    "thumbnailSmall": "/media/cinematic-v1/dr-strange-360.webp",
+    "thumbnailStyle": "cinematic",
+    "coverTitle": {
+      "lead": "Doctor",
+      "emphasis": "Strange"
+    },
+    "coverAccent": "#C7B6F8"
   },
   {
     "id": "thor",
@@ -91,8 +115,14 @@
     "webm": "/media/thor.webm",
     "preview": "/media/thor-preview.mp4",
     "captions": null,
-    "thumbnail": "/media/comic-v1/thor.webp",
-    "thumbnailSmall": "/media/comic-v1/thor-360.webp"
+    "thumbnail": "/media/cinematic-v1/thor.webp",
+    "thumbnailSmall": "/media/cinematic-v1/thor-360.webp",
+    "thumbnailStyle": "cinematic",
+    "coverTitle": {
+      "lead": "The God of",
+      "emphasis": "Thunder"
+    },
+    "coverAccent": "#F5D547"
   },
   {
     "id": "tony-banner",
@@ -110,8 +140,14 @@
     "webm": "/media/tony-banner.webm",
     "preview": "/media/tony-banner-preview.mp4",
     "captions": null,
-    "thumbnail": "/media/comic-v1/tony-banner.webp",
-    "thumbnailSmall": "/media/comic-v1/tony-banner-360.webp"
+    "thumbnail": "/media/cinematic-v1/tony-banner.webp",
+    "thumbnailSmall": "/media/cinematic-v1/tony-banner-360.webp",
+    "thumbnailStyle": "cinematic",
+    "coverTitle": {
+      "lead": "Stark meets",
+      "emphasis": "Banner"
+    },
+    "coverAccent": "#C7B6F8"
   },
   {
     "id": "90-day",
@@ -129,8 +165,14 @@
     "webm": "/media/90-day.webm",
     "preview": "/media/90-day-preview.mp4",
     "captions": null,
-    "thumbnail": "/media/comic-v1/90-day.webp",
-    "thumbnailSmall": "/media/comic-v1/90-day-360.webp"
+    "thumbnail": "/media/cinematic-v1/90-day.webp",
+    "thumbnailSmall": "/media/cinematic-v1/90-day-360.webp",
+    "thumbnailStyle": "cinematic",
+    "coverTitle": {
+      "lead": "A new",
+      "emphasis": "Chapter"
+    },
+    "coverAccent": "#F5D547"
   },
   {
     "id": "bnd-bku",
@@ -148,7 +190,13 @@
     "webm": "/media/bnd-bku.webm",
     "preview": "/media/bnd-bku-preview.mp4",
     "captions": null,
-    "thumbnail": "/media/comic-v1/bnd-bku.webp",
-    "thumbnailSmall": "/media/comic-v1/bnd-bku-360.webp"
+    "thumbnail": "/media/cinematic-v1/bnd-bku.webp",
+    "thumbnailSmall": "/media/cinematic-v1/bnd-bku-360.webp",
+    "thumbnailStyle": "cinematic",
+    "coverTitle": {
+      "lead": "BND",
+      "emphasis": "× BKU"
+    },
+    "coverAccent": "#C7B6F8"
   }
 ]

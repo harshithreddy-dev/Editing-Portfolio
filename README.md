@@ -2,7 +2,7 @@
 
 Vite + vanilla JavaScript. Built in `C:\Portfolio` around the eight original edits and Harshith's portrait. Static output works on Vercel or Sites. The second edition introduces Harshith in a portrait-led hero and an About section before the work. Lilac surfaces, chrome forms, serif captions and condensed yellow words define the visual identity.
 
-GSAP/ScrollTrigger handles coordinated entrances, scroll depth, an editorial ribbon and word reveals. GSAP Flip animates gallery filtering, while Lenis handles smooth scrolling. Three.js is dynamically loaded only for desktop hero visitors without reduced-motion or data-saving preferences; its chrome orbit, sculptural asterisk and film frame dispose offscreen. Mobile uses lightweight static/CSS depth, with the portrait before the headline. Visitors can pause all decorative motion with the fixed control; this preference lasts for the browser session. System reduced motion is always respected. Touch visitors have explicit muted-preview buttons.
+GSAP/ScrollTrigger handles coordinated entrances, scroll depth, an editorial ribbon and word reveals. The current edition adds a five-blade editing-shutter transition for section navigation, an unfolding contact-sheet gallery, a horizontal aperture for the player, and an expanding rounded viewport for the breakdown. GSAP Flip animates filtering, while Lenis handles smooth scrolling. Phones show content immediately and load the richer choreography on the first scroll/tap/key intent. Three.js is dynamically loaded only for desktop hero visitors without reduced-motion or data-saving preferences; the remaining chrome sculptures sit behind the portrait and dispose offscreen. No floating edit images or video planes surround the face. A soft ambient lilac/blue glow spans the page without blurring content or video. Visitors can pause decorative motion with the fixed control; this preference lasts for the browser session. System reduced motion is always respected. Touch visitors have explicit muted-preview buttons.
 
 ## Run
 
@@ -29,7 +29,7 @@ Open the Local URL printed by Vite. `npm run build` creates `dist`; `npm run pre
 | 90day-intro-final.mp4 | A new chapter | Lifestyle (provisional) |
 | BND x BKU.mp4 | BND × BKU | Film (confirmed by owner) |
 
-The originals contain landscape, square and portrait exports. Full playback and hover previews preserve their complete frames. Poster thumbnails and the hero use vertical crops; the 3D video texture uses a proportional crop and never stretches the image. Brand has an honest empty state until a Brand edit is supplied. Earth616Daily is a known client from the brief; individual file credits await confirmation and are not guessed.
+The originals contain landscape, square and portrait exports. Full playback and hover previews preserve their complete frames. The current cinematic thumbnail assets use deliberate vertical crops from the originals and native HTML/CSS title typography. Brand has an honest empty state until a Brand edit is supplied. Earth616Daily is a known client from the brief; individual file credits await confirmation and are not guessed.
 
 ## Add or change edits
 
@@ -39,9 +39,13 @@ For a new original, add a record to `titles` in `scripts/prepare-media.mjs` and 
 
 `node scripts/inspect-media.mjs` creates a local contact sheet in ignored `qa/` for poster selection. It is optional and never deployed.
 
-## Comic thumbnails
+## Cinematic thumbnails (current)
 
-The eight illustrated comic covers are separate assets in `public/media/comic-v1`. Each has 720 × 1280 and 360 × 640 WebP versions, selected with responsive image markup. The `thumbnail` / `thumbnailSmall` fields in `public/edits.json` control gallery covers; `poster` retains the real frame used by the full player. Hover previews and full playback still use the same video sources with no comic filters. The media preparation script preserves these thumbnail fields.
+`node scripts/prepare-cinematic-thumbnails.mjs` extracts still images from the original edits into `public/media/cinematic-v1`. It writes 720 × 1280 and 360 × 640 responsive WebP covers, sets `thumbnailStyle` to `cinematic`, and records `coverTitle` and `coverAccent` in `public/edits.json`. It never writes or re-encodes video. The actual frame poster remains in `poster` for the full player. The small colour treatment and title overlay apply to cover images only; title overlays disappear during a preview and video has no filter. New selections/timestamps and crop focal points live in this script. The main media-preparation script preserves cover metadata.
+
+## Earlier comic artwork (retained)
+
+The earlier eight illustrated comic covers remain in `public/media/comic-v1` as an alternate asset set. The live gallery now uses the cinematic set. Each earlier illustration has 720 × 1280 and 360 × 640 WebP versions. `thumbnail` / `thumbnailSmall` in `public/edits.json` control the gallery asset choice; `poster` retains the real frame used by the full player.
 
 Artwork was created with the built-in ImageGen tool. Final prompts are recorded in `docs/comic-thumbnail-prompts.json`. The two armor concepts were replaced with calm illustrated character portraits after generation was blocked; no blocked output is used. `scripts/import-comic-thumbnails.mjs` imports a JSON array of `{ "id": "edit-id", "source": "absolute-image-path" }` and writes responsive covers without reading or encoding videos. It is an optional local import utility; the generated assets are already included.
 
