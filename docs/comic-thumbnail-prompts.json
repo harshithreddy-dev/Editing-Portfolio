@@ -1,0 +1,46 @@
+{
+  "mode": "Built-in image_gen tool",
+  "purpose": "Comic thumbnails only; video sources, player posters and encoded video files remain unchanged.",
+  "assets": [
+    {
+      "id": "iron-man",
+      "output": "public/media/comic-v1/iron-man.webp",
+      "prompt": "Use case: compositing and style transfer. Input image is an already illustrated comic scene. Make a new single vertical 9:16 portrait cover using ONLY the dark-haired, neatly goateed man shown on the LEFT of this illustration. Preserve his illustrated identity and hand-inked style. Show him alone, centered, looking thoughtfully toward the viewer, wearing a plain black crew-neck T-shirt. Dark teal studio background, warm golden rim light. Crisp black ink contours, rich cel shading and subtle halftone texture, matching the supplied artwork. No costume armor, mask, machinery, other people, violence, injury, words, logos, captions, borders or watermarks. Opaque full-bleed comic artwork."
+    },
+    {
+      "id": "tony-stark",
+      "output": "public/media/comic-v1/tony-stark.webp",
+      "prompt": "Use case: compositing and style transfer. Input image is an already illustrated comic scene. Create a new vertical 9:16 comic thumbnail featuring the dark-haired man with neat goatee on the LEFT of the provided image. Keep his illustrated identity and black T-shirt. Reframe as a three-quarter portrait in his calm laboratory, thoughtfully examining a luminous cyan holographic sphere floating over his open hand. Clear full face in the upper third, hand and soft abstract hologram in the lower half. No other people. Deep navy and cyan palette, confident crisp ink lines, flat colour blocks and fine printed halftone shading, elegant graphic novel cover, matching the source style. No armor, mask, violence, injury, text, numbers, logos, speech balloons, borders, watermarks or UI."
+    },
+    {
+      "id": "wanda",
+      "output": "public/media/comic-v1/wanda.webp",
+      "prompt": "Use case: style-transfer. Create one elegant hand-inked comic-book thumbnail, vertical 9:16, from the attached visual reference. A calm portrait of the red-haired fantasy heroine in the reference, long hair, dark crimson costume, small soft decorative red magical glows near relaxed open hands. Clear gentle expression, uninjured. Abstract burgundy graphic background, no battlefield. Render as a fictional illustrated comic character, not a photograph. Crisp ink outlines, flat rich colour shapes, fine halftone print texture and strong clean lighting. Keep key costume colours and the reference subject recognisable. Frame the main face clearly, with room for the chest or relevant hands. Artwork extends to the edges. This is a peaceful, nonviolent portrait: no violence, wounds, injuries, blood, battle, destruction, weapons, fear or distress. No text, logos, watermarks, UI, captions, panel borders or speech balloons. Opaque background."
+    },
+    {
+      "id": "dr-strange",
+      "output": "public/media/comic-v1/dr-strange.webp",
+      "prompt": "Use case: style-transfer. Create one elegant hand-inked comic-book thumbnail, vertical 9:16, from the attached visual reference. A calm portrait of the caped sorcerer from the reference, dark hair and neat goatee, navy clothing, tall red cape collar and circular pendant. One hand raised in a simple relaxed gesture. Clean uninjured face, remove every scratch and bruise. Warm abstract golden graphic background. Render as a fictional illustrated comic character, not a photograph. Crisp ink outlines, flat rich colour shapes, fine halftone print texture and strong clean lighting. Keep key costume colours and the reference subject recognisable. Frame the main face clearly, with room for the chest or relevant hands. Artwork extends to the edges. This is a peaceful, nonviolent portrait: no violence, wounds, injuries, blood, battle, destruction, weapons, fear or distress. No text, logos, watermarks, UI, captions, panel borders or speech balloons. Opaque background."
+    },
+    {
+      "id": "thor",
+      "output": "public/media/comic-v1/thor.webp",
+      "prompt": "Create one vertical 9:16 comic-book illustration for a video thumbnail. A peaceful, stylized illustrated thunder-themed fantasy hero in a display portrait, long blond hair, clean friendly face, a flowing red cape and navy-silver armor with six circular silver discs. Arms relaxed at his sides. Soft decorative blue electrical arcs form a graphic halo behind him against a light blue cloudy sky. Centered waist-up portrait with clear readable silhouette. Sophisticated black ink contours, rich flat cel shading and tiny halftone print texture, elegant modern comic-book cover finish. No combat, attack, weapons, damage, injury or distressed expression. No text, logos, lettering, panel lines, borders, watermarks or UI. Full bleed opaque artwork."
+    },
+    {
+      "id": "tony-banner",
+      "output": "public/media/comic-v1/tony-banner.webp",
+      "prompt": "Use case: style-transfer. Create one elegant hand-inked comic-book thumbnail, vertical 9:16, from the attached visual reference. A friendly conversation between the two scientists in the reference, the dark-haired man with neat goatee facing the other man in the lab. Cyan abstract hologram shapes in foreground. Calm expressions, everyday clothes, completely uninjured. No readable labels. Render as a fictional illustrated comic character, not a photograph. Crisp ink outlines, flat rich colour shapes, fine halftone print texture and strong clean lighting. Keep key costume colours and the reference subject recognisable. Frame the main face clearly, with room for the chest or relevant hands. Artwork extends to the edges. This is a peaceful, nonviolent portrait: no violence, wounds, injuries, blood, battle, destruction, weapons, fear or distress. No text, logos, watermarks, UI, captions, panel borders or speech balloons. Opaque background."
+    },
+    {
+      "id": "90-day",
+      "output": "public/media/comic-v1/90-day.webp",
+      "prompt": "Use case: style-transfer. Asset type: a premium comic-book illustration thumbnail for Harshith's video editing portfolio. Input image 1 is the EDIT TARGET, an actual frame from the edit. Transform this exact scene into sophisticated hand-inked comic cover art: confident crisp black ink contours, sculpted cel shading, fine print halftones in the shadows, rich but controlled colours and clean high-detail faces. It should feel like an elegant modern graphic novel, not a plastic 3D cartoon or a cheap filter. Subject/invariants: The real young man in the reference, in profile in his light T-shirt holding the large red dumbbell. Preserve his identity, pose and the red weight. Enlarge the gym scene to fill the portrait; remove the white screenshot layout, blurred words, text and rounded inset frame. Composition: one single vertical 9:16 image, artwork all the way to the edges. Recompose the existing scene naturally into this tall composition; never stretch anatomy. Keep the subject centrally readable at thumbnail size, with breathing room at top and bottom for website controls. Retain the reference's identifying character/face, costume, scene and essential props. Style and framing may change; do not invent a different story. No text whatsoever, no captions, letters, logos, watermarks, speech balloons, extra panels, borders, titles or UI. Opaque background."
+    },
+    {
+      "id": "bnd-bku",
+      "output": "public/media/comic-v1/bnd-bku.webp",
+      "prompt": "Use case: style-transfer. Asset type: a premium comic-book illustration thumbnail for Harshith's video editing portfolio. Input image 1 is the EDIT TARGET, an actual frame from the edit. Transform this exact scene into sophisticated hand-inked comic cover art: confident crisp black ink contours, sculpted cel shading, fine print halftones in the shadows, rich but controlled colours and clean high-detail faces. It should feel like an elegant modern graphic novel, not a plastic 3D cartoon or a cheap filter. Subject/invariants: The young woman standing in the doorway from the reference, dark shoulder-length hair and black sleeveless top, downcast gaze and arms against the doorframe, warm dim room behind her and green doorframe. Preserve her face, pose, clothing and the cinematic mood. No added people. Composition: one single vertical 9:16 image, artwork all the way to the edges. Recompose the existing scene naturally into this tall composition; never stretch anatomy. Keep the subject centrally readable at thumbnail size, with breathing room at top and bottom for website controls. Retain the reference's identifying character/face, costume, scene and essential props. Style and framing may change; do not invent a different story. No text whatsoever, no captions, letters, logos, watermarks, speech balloons, extra panels, borders, titles or UI. Opaque background."
+    }
+  ]
+}

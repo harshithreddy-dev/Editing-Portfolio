@@ -39,6 +39,12 @@ For a new original, add a record to `titles` in `scripts/prepare-media.mjs` and 
 
 `node scripts/inspect-media.mjs` creates a local contact sheet in ignored `qa/` for poster selection. It is optional and never deployed.
 
+## Comic thumbnails
+
+The eight illustrated comic covers are separate assets in `public/media/comic-v1`. Each has 720 × 1280 and 360 × 640 WebP versions, selected with responsive image markup. The `thumbnail` / `thumbnailSmall` fields in `public/edits.json` control gallery covers; `poster` retains the real frame used by the full player. Hover previews and full playback still use the same video sources with no comic filters. The media preparation script preserves these thumbnail fields.
+
+Artwork was created with the built-in ImageGen tool. Final prompts are recorded in `docs/comic-thumbnail-prompts.json`. The two armor concepts were replaced with calm illustrated character portraits after generation was blocked; no blocked output is used. `scripts/import-comic-thumbnails.mjs` imports a JSON array of `{ "id": "edit-id", "source": "absolute-image-path" }` and writes responsive covers without reading or encoding videos. It is an optional local import utility; the generated assets are already included.
+
 ## Client Instagram pages
 
 When the owner provides a client's page, put the confirmed channel name in `client` and the complete HTTPS Instagram URL in `clientUrl` on **that client's edits**. The credit becomes a linked channel name automatically. Do not guess account handles, attribute personal edits to clients, or embed a live Instagram feed that adds tracking and slows the page. No Instagram pages were supplied at build time.

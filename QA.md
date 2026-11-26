@@ -1,5 +1,13 @@
 # Build review
 
+## Comic thumbnail update — 26 November 2026
+
+Added eight separate comic illustrations, generated with the built-in ImageGen tool. Each ships as 720 × 1280 and 360 × 640 WebP covers in `public/media/comic-v1`, with responsive selection. Prompts are recorded in `docs/comic-thumbnail-prompts.json`. A clean character portrait was used for each of the two armor concepts after the generator rejected those concepts. Original frame posters remain available to the player.
+
+All **33 MP4/WebM files** (originals, compressed versions, muted previews and hero loop) have the same SHA-256 hashes as before this update. No video encodes or filters were applied. Full playback still loads `/media/iron-man.mp4`, retains `/media/iron-man.webp` as its real frame poster and reports CSS `filter: none`; playback was observed unmuted with readyState 4. This preserves existing playback quality exactly.
+
+Reviewed the illustrated gallery at desktop and 360px mobile, confirmed all eight covers load, and confirmed no mobile horizontal overflow (345px page / 345px viewport). Production build and asset checks pass. Local mobile Lighthouse on the final build: **96 performance, 100 accessibility, 100 best practices, 100 SEO** (`qa/lighthouse-comic-mobile.json`). Browser error log was empty. Local scores can vary by device and host.
+
 ## Second edition — 26 November 2026
 
 Rebuilt the visual identity around the owner's request for an elegant Gen Z style and more motion. The portrait appears in the hero (before the headline on mobile); the introduction immediately follows, ahead of all work. Added lilac/chrome styling, a reflective Three.js orbit and asterisk, an actual animated film panel, an editing timeline graphic, pointer depth, coordinated word entrances, FLIP filter transitions and an animated player entrance. The pause control disables the animation engine, smooth scrolling and WebGL, while restoring readable text.

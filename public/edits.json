@@ -14,7 +14,9 @@
     "mp4": "/media/iron-man.mp4",
     "webm": "/media/iron-man.webm",
     "preview": "/media/iron-man-preview.mp4",
-    "captions": null
+    "captions": null,
+    "thumbnail": "/media/comic-v1/iron-man.webp",
+    "thumbnailSmall": "/media/comic-v1/iron-man-360.webp"
   },
   {
     "id": "tony-stark",
@@ -31,7 +33,9 @@
     "mp4": "/media/tony-stark.mp4",
     "webm": "/media/tony-stark.webm",
     "preview": "/media/tony-stark-preview.mp4",
-    "captions": null
+    "captions": null,
+    "thumbnail": "/media/comic-v1/tony-stark.webp",
+    "thumbnailSmall": "/media/comic-v1/tony-stark-360.webp"
   },
   {
     "id": "wanda",
@@ -48,7 +52,9 @@
     "mp4": "/media/wanda.mp4",
     "webm": "/media/wanda.webm",
     "preview": "/media/wanda-preview.mp4",
-    "captions": null
+    "captions": null,
+    "thumbnail": "/media/comic-v1/wanda.webp",
+    "thumbnailSmall": "/media/comic-v1/wanda-360.webp"
   },
   {
     "id": "dr-strange",
@@ -65,7 +71,9 @@
     "mp4": "/media/dr-strange.mp4",
     "webm": "/media/dr-strange.webm",
     "preview": "/media/dr-strange-preview.mp4",
-    "captions": null
+    "captions": null,
+    "thumbnail": "/media/comic-v1/dr-strange.webp",
+    "thumbnailSmall": "/media/comic-v1/dr-strange-360.webp"
   },
   {
     "id": "thor",
@@ -82,7 +90,9 @@
     "mp4": "/media/thor.mp4",
     "webm": "/media/thor.webm",
     "preview": "/media/thor-preview.mp4",
-    "captions": null
+    "captions": null,
+    "thumbnail": "/media/comic-v1/thor.webp",
+    "thumbnailSmall": "/media/comic-v1/thor-360.webp"
   },
   {
     "id": "tony-banner",
@@ -99,7 +109,9 @@
     "mp4": "/media/tony-banner.mp4",
     "webm": "/media/tony-banner.webm",
     "preview": "/media/tony-banner-preview.mp4",
-    "captions": null
+    "captions": null,
+    "thumbnail": "/media/comic-v1/tony-banner.webp",
+    "thumbnailSmall": "/media/comic-v1/tony-banner-360.webp"
   },
   {
     "id": "90-day",
@@ -116,7 +128,9 @@
     "mp4": "/media/90-day.mp4",
     "webm": "/media/90-day.webm",
     "preview": "/media/90-day-preview.mp4",
-    "captions": null
+    "captions": null,
+    "thumbnail": "/media/comic-v1/90-day.webp",
+    "thumbnailSmall": "/media/comic-v1/90-day-360.webp"
   },
   {
     "id": "bnd-bku",
@@ -133,6 +147,8 @@
     "mp4": "/media/bnd-bku.mp4",
     "webm": "/media/bnd-bku.webm",
     "preview": "/media/bnd-bku-preview.mp4",
-    "captions": null
+    "captions": null,
+    "thumbnail": "/media/comic-v1/bnd-bku.webp",
+    "thumbnailSmall": "/media/comic-v1/bnd-bku-360.webp"
   }
 ]
