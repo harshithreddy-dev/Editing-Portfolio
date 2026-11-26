@@ -1,5 +1,32 @@
 # Harshith — the caption is the signature
 
+## Second edition — personal, playful, polished
+The owner's new direction takes priority over the first edition's restrained motion plan. Put the portrait in the opening screen and introduce Harshith before any project gallery. Keep the real caption typography, but add a lilac (`#C7B6F8`) surface, chrome forms and soft sculptural depth. Retain charcoal, chalk, caption yellow and playback blue. No new photos, invented claims or testimonial text.
+
+```
+Floating glass navigation: Harshith / Meet me / Work / Approach / Let's talk
+HERO
+  Hey, I'm Harshith.             [natural portrait with curved corners]
+  Your story.                   [chrome orbit, small floating edit frames]
+  My timeline.                  [lilac editor name badge]
+  THEIR ATTENTION.              [rotating frame/caption tag]
+  Watch my edits / WhatsApp
+INTRO BEFORE WORK
+  A good edit makes             First-person introduction
+  you FEEL something.          Animated caption/timeline miniature
+WORK
+  Selected cuts / filters / staggered vertical frames / muted preview controls
+APPROACH
+  Blue editorial scene / full edit / staged hook, caption, sound, delivery notes
+SERVICES / REAL REVIEWS WHEN FILLED
+CONTACT
+  Lilac page finish / huge Let's make them STAY / real contact links when supplied
+```
+
+Motion system: a coordinated portrait-and-caption entrance, inertial scrolling, scroll-reactive depth and chrome forms, a view-scoped caption/equaliser timeline, FLIP transitions between work filters, restrained pointer tilt on videos, expanding circular play controls, and a smooth player entrance. Navigation tracks the visible section. A small persistent pause-motion control disables animation and preserves normal content; system reduced motion defaults to static. Mobile gets the portrait first, lightweight CSS depth, stacked content and touch preview controls. WebGL resources are disposed offscreen.
+
+Self-review before building: a pile of neon stickers and arbitrary spinning shapes would overwhelm the elegance request. Use one chrome orbit plus a small sculptural asterisk around the real portrait. The lilac transition and caption lab each have a clear role. Keep native scrolling, focus, and plain-language controls intact. No custom cursor that replaces the user's pointer. The portrait remains naturally coloured and the face stays fully visible.
+
 ## Colour
 - Edit room `#101215`: canvas and video surrounds.
 - Chalk `#F1F3EE`: primary words.

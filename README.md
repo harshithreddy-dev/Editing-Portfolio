@@ -1,6 +1,8 @@
 # Harshith's portfolio
 
-Vite + vanilla JavaScript. Built in `C:\Portfolio` around the eight original edits and Harshith's portrait. Static output works on Vercel or Sites. GSAP/ScrollTrigger handles word reveals; Lenis handles smooth scrolling. Three.js is dynamically loaded only for desktop hero visitors without reduced-motion or data-saving preferences. Mobile uses the static film strip.
+Vite + vanilla JavaScript. Built in `C:\Portfolio` around the eight original edits and Harshith's portrait. Static output works on Vercel or Sites. The second edition introduces Harshith in a portrait-led hero and an About section before the work. Lilac surfaces, chrome forms, serif captions and condensed yellow words define the visual identity.
+
+GSAP/ScrollTrigger handles coordinated entrances, scroll depth, an editorial ribbon and word reveals. GSAP Flip animates gallery filtering, while Lenis handles smooth scrolling. Three.js is dynamically loaded only for desktop hero visitors without reduced-motion or data-saving preferences; its chrome orbit, sculptural asterisk and film frame dispose offscreen. Mobile uses lightweight static/CSS depth, with the portrait before the headline. Visitors can pause all decorative motion with the fixed control; this preference lasts for the browser session. System reduced motion is always respected. Touch visitors have explicit muted-preview buttons.
 
 ## Run
 
@@ -63,7 +65,7 @@ Use the international WhatsApp number including country code, an email address, 
 
 ## Accessibility and motion
 
-Keyboard focus, skip link, labelled native video controls, accessible filter state, modal focus restoration and Escape dismissal are included. Previews are always muted. Sound only starts after clicking an edit. Videos are lazy-loaded using IntersectionObserver. The hero stops while the modal is open or the page is hidden, and disposes WebGL resources when offscreen. Reduced motion disables animation and autoplay previews. To add closed captions, supply a real WebVTT transcript using each edit's `captions` field. No transcript was supplied; existing burned-in editorial captions remain in the videos.
+Keyboard focus, skip link, labelled native video controls, accessible filter state, modal focus restoration and Escape dismissal are included. Previews are always muted. Sound only starts after clicking an edit. Videos are lazy-loaded using IntersectionObserver. The hero stops while the modal is open or the page is hidden, and disposes WebGL resources when offscreen. Reduced motion and the pause control disable decorative animation, the smooth-scroll engine and hover autoplay; explicitly requested muted previews remain available. The animated caption timeline only runs while visible. To add closed captions, supply a real WebVTT transcript using each edit's `captions` field. No transcript was supplied; existing burned-in editorial captions remain in the videos.
 
 ## Deploy to Vercel
 

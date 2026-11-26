@@ -1,6 +1,22 @@
 import './style.css';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let manuallyPaused = false;
+try { manuallyPaused=sessionStorage.getItem('harshith-motion-paused')==='true' } catch {}
+const motionDisabled=()=>reduced.matches||manuallyPaused;
+const motionButton=document.querySelector('#motion-toggle');
+function syncMotion(){
+ const paused=motionDisabled();
+ document.body.classList.toggle('motion-paused',paused);document.body.classList.toggle('motion-enabled',!paused);
+ motionButton.setAttribute('aria-pressed',String(paused));motionButton.disabled=reduced.matches;
+ motionButton.querySelector('.motion-label').textContent=reduced.matches?'Reduced motion':paused?'Resume motion':'Pause motion';
+ motionButton.querySelector('.motion-icon').textContent=paused?'▶':'Ⅱ';
+ window.dispatchEvent(new CustomEvent('portfolio:motion-change',{detail:{enabled:!paused}}));
+ if(paused)document.querySelectorAll('.video-frame').forEach(stopPreview);
+}
+motionButton.addEventListener('click',()=>{manuallyPaused=!manuallyPaused;try{sessionStorage.setItem('harshith-motion-paused',String(manuallyPaused))}catch{}syncMotion()});
+reduced.addEventListener('change',syncMotion);
+syncMotion();
 const filled = value => typeof value === 'string' && value.trim() && !value.includes('{{');
 const safeUrl = value => {try {const url=new URL(value);return ['https:','http:'].includes(url.protocol)?url.href:null}catch{return null}};
 const localPath = value => filled(value) && value.startsWith('/') && !value.startsWith('//') ? value : null;
@@ -12,30 +28,36 @@ const formatTime = seconds => `${Math.floor(seconds/60)}:${String(seconds%60).pa
 function card(edit){
  const article=document.createElement('article');article.className='work-card';article.dataset.category=edit.category;article.dataset.id=edit.id;
  article.innerHTML=`<button class="video-frame" data-edit="${esc(edit.id)}"><img src="${esc(edit.poster)}" alt="Frame from ${esc(edit.title)}" loading="lazy" width="720" height="1280"><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-preview="${esc(edit.preview)}"></video><span class="tile-top"><span>${esc(edit.category)}</span><span>${formatTime(edit.duration)}</span></span><span class="tile-bottom">Watch edit <span class="mini-play" aria-hidden="true">▶</span></span></button><h3>${esc(edit.title)}</h3><p>${edit.client?(safeUrl(edit.clientUrl)?`<a href="${esc(safeUrl(edit.clientUrl))}" target="_blank" rel="noopener noreferrer">${esc(edit.client)}</a>`:esc(edit.client)):`${esc(edit.category)} edit`}</p>`;
+ const previewButton=document.createElement('button');previewButton.className='preview-toggle';previewButton.dataset.previewEdit=edit.id;previewButton.setAttribute('aria-pressed','false');previewButton.textContent='Preview muted';previewButton.setAttribute('aria-label',`Preview muted: ${edit.title}`);article.append(previewButton);
  return article;
 }
 edits.forEach(edit=>grid.append(card(edit)));
+document.querySelector('[data-filter="All"] span').textContent=String(edits.length).padStart(2,'0');
 function updateCount(){const count=[...grid.children].filter(c=>!c.hidden).length;document.querySelector('.work-count').textContent=`${count} ${count===1?'edit':'edits'} / sound on when you press play`;document.querySelector('.empty-work').hidden=count>0}
 updateCount();
 document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
+ window.dispatchEvent(new Event('portfolio:filter-before'));
+ grid.classList.toggle('is-filtered',button.dataset.filter!=='All');
  document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button))});
  for(const article of grid.children){article.hidden=button.dataset.filter!=='All'&&article.dataset.category!==button.dataset.filter;if(article.hidden)stopPreview(article.querySelector('.video-frame'))}
  updateCount();
+ window.dispatchEvent(new Event('portfolio:filter-after'));
 }));
 
 // The observer grants permission to fetch a preview; hover/focus actually starts it.
 const visiblePreviews=new WeakSet();
 const previewObserver=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting)visiblePreviews.add(entry.target);else{visiblePreviews.delete(entry.target);stopPreview(entry.target)}}},{threshold:.12});
-async function startPreview(frame){
- if(reduced.matches||navigator.connection?.saveData||!visiblePreviews.has(frame)||dialog.open)return;
+async function startPreview(frame,manual=false){
+ if((!manual&&(motionDisabled()||navigator.connection?.saveData))||!visiblePreviews.has(frame)||dialog.open)return;
  const video=frame.querySelector('video');if(!video)return;
  if(!video.src)video.src=video.dataset.preview;
- try{await video.play();if(frame.matches(':hover,:focus-visible'))frame.classList.add('previewing');else video.pause()}catch{}
+ try{await video.play();if(manual||frame.matches(':hover,:focus-visible')){frame.classList.add('previewing');frame.closest('.work-card')?.querySelector('.preview-toggle')?.setAttribute('aria-pressed','true')}else video.pause()}catch{}
 }
-function stopPreview(frame){if(!frame)return;frame.querySelector('video')?.pause();frame.classList.remove('previewing')}
+function stopPreview(frame){if(!frame)return;frame.querySelector('video')?.pause();frame.classList.remove('previewing');frame.closest('.work-card')?.querySelector('.preview-toggle')?.setAttribute('aria-pressed','false')}
 for(const frame of document.querySelectorAll('.video-frame')){
  previewObserver.observe(frame);frame.addEventListener('pointerenter',()=>startPreview(frame));frame.addEventListener('pointerleave',()=>stopPreview(frame));frame.addEventListener('focus',()=>startPreview(frame));frame.addEventListener('blur',()=>stopPreview(frame));
 }
+document.addEventListener('click',event=>{const button=event.target.closest('[data-preview-edit]');if(!button)return;const frame=button.closest('.work-card').querySelector('.video-frame');if(frame.classList.contains('previewing'))stopPreview(frame);else{document.querySelectorAll('.video-frame').forEach(stopPreview);startPreview(frame,true)}});
 
 const dialog=document.querySelector('#player-dialog');
 dialog.dataset.lenisPrevent='';
@@ -81,14 +103,4 @@ if(import.meta.env.DEV&&(missingReviews||!whatsapp)){
  const warning=document.createElement('aside');warning.className='dev-warning';warning.setAttribute('role','status');warning.textContent=`Development only: ${missingReviews} unfilled reviews hidden. ${!whatsapp?'Add your contact details in public/site-config.json. ':''}Lifestyle assignment is provisional. Add confirmed client credits and URLs in public/edits.json.`;document.querySelector('main').append(warning);
 }
 
-if(!reduced.matches){
- const [{gsap},{ScrollTrigger},{default:Lenis}]=await Promise.all([import('gsap'),import('gsap/ScrollTrigger'),import('lenis')]);
- gsap.registerPlugin(ScrollTrigger);
- const lenis=new Lenis({duration:.9,anchors:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(time=>lenis.raf(time*1000));gsap.ticker.lagSmoothing(0);
- dialog.addEventListener('close',()=>lenis.start());window.addEventListener('portfolio:player-open',()=>lenis.stop());
- function words(element){const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);for(const node of nodes){const fragment=document.createDocumentFragment();node.textContent.split(/(\s+)/).forEach(word=>{if(!word.trim())fragment.append(document.createTextNode(word));else{const span=document.createElement('span');span.className='caption-word';span.style.display='inline-block';span.textContent=word;fragment.append(span)}});node.replaceWith(fragment)}return element.querySelectorAll('.caption-word')}
- gsap.from(words(document.querySelector('h1')),{yPercent:65,opacity:0,duration:.4,stagger:.09,ease:'power2.out',delay:.12});
- for(const title of document.querySelectorAll('.caption-heading')){gsap.from(words(title),{yPercent:35,opacity:0,duration:.35,stagger:.07,ease:'power2.out',scrollTrigger:{trigger:title,start:'top 92%',once:true}})}
- // Mobile/data-saving visitors receive the same film strip as a lightweight poster composition.
- if(innerWidth>700&&!navigator.connection?.saveData){const init=()=>import('./hero.js').then(({initHero})=>initHero(document.querySelector('.hero-stage'),edits,reduced)).catch(()=>{});if('requestIdleCallback'in window)requestIdleCallback(init,{timeout:2000});else setTimeout(init,800)}
-}
+import('./motion.js').then(({initMotion})=>initMotion(edits,motionDisabled)).catch(()=>{});

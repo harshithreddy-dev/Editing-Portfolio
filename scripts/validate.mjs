@@ -12,6 +12,7 @@ for(const edit of edits){
 }
 assert((await stat('public/media/iron-man-hero.mp4')).size>0,'Missing hero loop');
 assert((await stat('public/media/harshith.webp')).size>0,'Missing portrait');
+assert((await stat('public/media/harshith-480.webp')).size>0,'Missing responsive portrait');
 assert.equal(JSON.parse(await readFile('public/testimonials.json','utf8')).length,3,'Keep exactly three client records');
 JSON.parse(await readFile('public/site-config.json','utf8'));
 console.log(`Validated ${edits.length} edits, 32 media assets, hero loop, portrait, and three review records.`);

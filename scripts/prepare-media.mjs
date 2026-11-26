@@ -36,6 +36,7 @@ for (const [filename,[id,title,category]] of Object.entries(titles)) {
 }
 await writeFile(path.join(root,'public/edits.json'),JSON.stringify(edits,null,2));
 await sharp(path.join(root,'Harshith.jpeg')).resize({width:900,withoutEnlargement:true}).webp({quality:85}).toFile(path.join(output,'harshith.webp'));
+await sharp(path.join(root,'Harshith.jpeg')).resize({width:480,withoutEnlargement:true}).webp({quality:82}).toFile(path.join(output,'harshith-480.webp'));
 let index=0;
 async function worker(){while(index<edits.length){const edit=edits[index++];const input=path.join(root,edit.original);console.log(`Preparing ${edit.original}`);
  const base=['-threads','2','-i',input];
