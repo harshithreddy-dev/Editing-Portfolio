@@ -45,7 +45,9 @@ await Promise.all(clients.map(async edit=>{
 const edits=JSON.parse(await readFile('public/edits.json','utf8'));
 for(const {time,...edit} of clients){
  const item={...edit,categoryConfirmed:true,poster:`/media/clients/${edit.id}.webp`,thumbnail:`/media/clients/${edit.id}.webp`,thumbnailSmall:`/media/clients/${edit.id}-360.webp`,thumbnailStyle:'cinematic',mp4:edit.id==='tejaswi'?null:`/media/clients/${edit.id}.mp4`,webm:edit.id==='tejaswi'?null:`/media/clients/${edit.id}.webm`,hls:edit.id==='tejaswi'?'/media/clients/tejaswi/index.m3u8':null,preview:`/media/clients/${edit.id}-preview.mp4`,captions:null};
- const index=edits.findIndex(e=>e.id===edit.id);if(index===-1)edits.push(item);else edits[index]=item;
+ const index=edits.findIndex(e=>e.id===edit.id);
+ if(index===-1)edits.push(item);
+ else{const saved=edits[index];item.thumbnail=saved.thumbnail||item.thumbnail;item.thumbnailSmall=saved.thumbnailSmall||item.thumbnailSmall;edits[index]=item}
 }
 await writeFile('public/edits.json',JSON.stringify(edits,null,2)+'\n');
 console.log('Both client films added. Original 4K files were read only.');
