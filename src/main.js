@@ -39,6 +39,22 @@ edits.forEach(edit=>grid.append(card(edit)));
 document.querySelector('[data-filter="All"] span').textContent=String(edits.length).padStart(2,'0');
 function updateCount(){const count=[...grid.children].filter(c=>!c.hidden).length;document.querySelector('.work-count').textContent=`${count} ${count===1?'edit':'edits'} / sound on when you press play`;document.querySelector('.empty-work').hidden=count>0}
 updateCount();
+
+// Each service has a small, usable graphic study. Hover is an enhancement;
+// click and keyboard focus offer exactly the same selection on every device.
+const studio=document.querySelector('#studio-preview');
+const serviceLabels={reels:'Find the story. Make it move.',captions:'Every word gets its moment.',posting:'Good edits. Ready for the feed.',daily:'A rhythm you can keep coming back to.'};
+function selectService(button){
+ const mode=button.dataset.service;if(studio.dataset.mode===mode)return;
+ studio.dataset.mode=mode;studio.setAttribute('aria-label',`Service illustration: ${button.firstChild.textContent.trim()}`);
+ studio.querySelector('.studio-label').textContent=serviceLabels[mode];
+ document.querySelectorAll('.service-select').forEach(item=>{item.setAttribute('aria-pressed',String(item===button));item.closest('article').classList.toggle('is-active',item===button)});
+ window.dispatchEvent(new CustomEvent('portfolio:service-change',{detail:{mode}}));
+}
+document.querySelectorAll('.service-select').forEach(button=>{
+ button.addEventListener('click',()=>selectService(button));button.addEventListener('focus',()=>selectService(button));
+ button.closest('article').addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')selectService(button)});
+});
 document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
  window.dispatchEvent(new Event('portfolio:filter-before'));
  grid.classList.toggle('is-filtered',button.dataset.filter!=='All');

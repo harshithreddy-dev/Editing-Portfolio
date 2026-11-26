@@ -50,4 +50,11 @@ Corrected stretched 3D media, replaced unrepresentative Tony Stark and Wanda pos
 
 ## Content still awaiting the owner
 
-Real client Instagram URLs and file-to-client credits; the WhatsApp number, email and personal Instagram URL; exact quotes, avatars and optional original-message screenshots for the three client reviews. Lifestyle classification for the fitness-series edit remains provisional. Raw footage and separate caption transcripts were not supplied, so no before/after comparison or invented transcripts are included. Review layout for filled testimonials can be verified with real data once provided.
+Real client Instagram URLs and file-to-client credits; email and personal Instagram URL; exact quotes, avatars and optional original-message screenshots for the three client reviews. WhatsApp is configured to the owner's supplied number. Lifestyle classification for the fitness-series edit remains provisional. Raw footage and separate caption transcripts were not supplied, so no before/after comparison or invented transcripts are included. Review layout for filled testimonials can be verified with real data once provided.
+## Studio graphics and scrolling refinement
+
+Validated on 26 November 2026. Added a responsive service illustration with four selectable states, a gallery timeline ruler, portrait orbit lines, and caption-word transitions. Removed the loose hero underline and moved page progress into the header. Lenis now owns smoothing without native smooth-scroll competition; anchor offsets account for the header once. A queued first phone anchor continues correctly when the deferred motion engine finishes loading.
+
+Reviewed 1440px, 619px and 360px layouts; no horizontal overflow. Tested service selection by click/focus, Film filtering, full video playback, Pause/Resume, and service selection with motion paused. Verified the fresh 360px first-tap work destination at 97px below the top with the header ending at 75px. Production renders no placeholder content. Browser error logs were empty.
+
+Production build, JavaScript syntax and asset checks pass. Mobile Lighthouse scored 100 performance, 100 accessibility, 100 best practices and 100 SEO with 20ms total blocking time (`qa/lighthouse-studio-mobile.json`); the final follow-up only corrected first-tap navigation and removed unused curtain CSS. SHA-256 comparison confirmed all 33 original and prepared video files remain unchanged. Full-player CSS filter is `none` and its source dimensions/aspect ratio remain intact.

@@ -85,6 +85,13 @@ Mobile: stacked hero, shortened static/3D film strip, two-column work grid, stac
 - A click is always deliberate sound playback. Hover previews stay muted.
 - Only real reviews, metrics and channel links. Keep unknown information out of production.
 
+## Studio motion refinement — November 26
+Keep the ink, lilac, signal yellow, cobalt and paper palette and the serif/Anton caption signature. Replace the loose headline underline with a clean yellow emphasis; move the reading-progress line into the navigation so it does not cut across the viewport edge. Give the portrait an architectural fine-line backdrop, with no edits over the face.
+
+The service section becomes a working visual composition: a large circular reel, a waveform, a caption sample and four focusable service selectors. The selected service changes the illustration and its short label. Desktop puts this beside the service list; phones stack it above the list. Add a timeline ruler above the gallery and small film-frame corner marks rather than more decorative cards.
+
+Motion: one scroll engine, responsive wheel easing, native touch momentum, header-aware anchor stops, and a brief scan along the navigation instead of a full-screen curtain during every jump. Caption words reveal in sequence; the service reel follows scroll and its graphic changes on selection. Reduced motion and Pause motion must retain all content and service selection. Self-review: rejected a custom cursor, particle field and extra floating thumbnails because they would compete with the person and the real work.
+
 ## Assets inspected
 Eight MP4 originals: Wanda.mp4, TonyStark-Final.mp4, Tony&Banner.mp4, Thor.mp4, IRONMAN-FINAL.mp4, Dr Strange.mp4, BND x BKU.mp4, 90day-intro-final.mp4. One portrait: Harshith.jpeg. No raw clips, client avatars, screenshots, or testimonials supplied.
 
