@@ -1,3 +1,4 @@
+import {renderClientStories} from "./clients.js";
 import './style.css';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -83,32 +84,37 @@ const dialog=document.querySelector('#player-dialog');
 dialog.dataset.lenisPrevent='';
 const player=document.querySelector('#full-player');
 let lastTrigger;
+let stream=null,playerGeneration=0;
+const playerHint=document.querySelector('.player-hint');
+const defaultPlayerHint=playerHint.textContent;
 function openPlayer(edit,trigger){
+ const generation=++playerGeneration;stream?.destroy();stream=null;player.removeAttribute('src');playerHint.textContent=defaultPlayerHint;
  lastTrigger=trigger;document.querySelectorAll('.video-frame').forEach(stopPreview);
  document.querySelector('#player-title').textContent=edit.title;
  document.querySelector('#player-category').textContent=edit.client?`${edit.category} / ${edit.client}`:edit.category;
  player.replaceChildren();
- for(const [src,type] of [[edit.mp4,'video/mp4'],[edit.webm,'video/webm']]){const source=document.createElement('source');source.src=src;source.type=type;player.append(source)}
+ if(!localPath(edit.hls))for(const [src,type] of [[edit.mp4,'video/mp4'],[edit.webm,'video/webm']]){if(!localPath(src))continue;const source=document.createElement('source');source.src=src;source.type=type;player.append(source)}
  if(localPath(edit.captions)){const track=document.createElement('track');track.kind='captions';track.src=edit.captions;track.srclang='en';track.label='English';track.default=true;player.append(track)}
  player.poster=edit.poster;player.setAttribute('aria-label',`${edit.title}, ${edit.category} edit. Use controls to play with sound.`);player.muted=false;
- dialog.showModal();document.body.style.overflow='hidden';window.dispatchEvent(new Event('portfolio:player-open'));player.load();player.play().catch(()=>{});
+ dialog.showModal();document.body.style.overflow='hidden';window.dispatchEvent(new Event('portfolio:player-open'));
+ if(localPath(edit.hls)){
+  if(player.canPlayType('application/vnd.apple.mpegurl')){player.src=edit.hls;player.load();player.play().catch(()=>{})}
+  else import('hls.js/dist/hls.light.mjs').then(({default:Hls})=>{
+   if(generation!==playerGeneration||!dialog.open)return;
+   if(!Hls.isSupported()){playerHint.textContent='This browser cannot play this stream. Try a current Chrome, Edge, Firefox or Safari browser.';return}
+   stream=new Hls({enableWorker:false,maxBufferLength:15,maxMaxBufferLength:30});
+   stream.loadSource(edit.hls);stream.attachMedia(player);
+   stream.on(Hls.Events.MANIFEST_PARSED,()=>{if(generation===playerGeneration)player.play().catch(()=>{})});
+   stream.on(Hls.Events.ERROR,(_event,data)=>{if(data.fatal&&generation===playerGeneration){playerHint.textContent='The video could not load. Close and reopen it to try again.';stream?.destroy();stream=null}});
+  }).catch(()=>{if(generation===playerGeneration)playerHint.textContent='The video could not load. Close and reopen it to try again.'});
+ }else{player.load();player.play().catch(()=>{})}
 }
 document.addEventListener('click',event=>{const button=event.target.closest('[data-edit]');if(!button)return;const edit=edits.find(e=>e.id===button.dataset.edit);if(edit)openPlayer(edit,button)});
 document.querySelector('#close-player').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()}});
-dialog.addEventListener('close',()=>{player.pause();player.removeAttribute('src');player.replaceChildren();player.load();document.body.style.overflow='';lastTrigger?.focus({preventScroll:true});window.dispatchEvent(new Event('portfolio:player-close'))});
+dialog.addEventListener('close',()=>{playerGeneration++;stream?.destroy();stream=null;player.pause();player.removeAttribute('src');player.replaceChildren();player.load();document.body.style.overflow='';lastTrigger?.focus({preventScroll:true});window.dispatchEvent(new Event('portfolio:player-close'))});
 
-let missingReviews=0;
-for(const review of reviews){
- const edit=edits.find(e=>e.id===review.videoRef||e.original===review.videoRef);
- if(!filled(review.quote)||!filled(review.name)||!filled(review.channel)||!safeUrl(review.channelUrl)||!localPath(review.avatar)||!edit){missingReviews++;continue}
- const piece=document.createElement('article');piece.className='review';
- piece.innerHTML=`${card(edit).innerHTML}<div class="review-copy"><blockquote>“${esc(review.quote)}”</blockquote><a class="review-identity" href="${esc(safeUrl(review.channelUrl))}" target="_blank" rel="noopener noreferrer"><img src="${esc(localPath(review.avatar))}" alt="${esc(review.channel)} avatar" loading="lazy"><p>${esc(review.name)}<small>${esc(review.channel)}</small></p></a>${filled(review.workedOn)?`<p class="review-worked">${esc(review.workedOn)}</p>`:''}${filled(review.result)?`<p class="review-result">${esc(review.result)}</p>`:''}${localPath(review.screenshot)?`<details><summary>See the original message</summary><img src="${esc(localPath(review.screenshot))}" alt="Original client message" loading="lazy"></details>`:''}</div>`;
- // card() includes text siblings; keep the paired video alone in the first column.
- const video=piece.querySelector('.video-frame');piece.replaceChildren(video,piece.querySelector('.review-copy'));
- document.querySelector('#review-list').append(piece);
-}
-document.querySelector('#testimonials').hidden=!document.querySelector('#review-list').children.length;
+const missingReviews=renderClientStories(reviews,edits);
 
 const whatsapp=filled(config.whatsapp)?config.whatsapp.replace(/\D/g,''):'';
 document.querySelectorAll('.contact-whatsapp').forEach(link=>{
@@ -120,7 +126,7 @@ if(filled(config.email)&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(config.email)){const 
 if(safeUrl(config.instagram)){const link=document.createElement('a');link.href=safeUrl(config.instagram);link.textContent='Instagram';link.target='_blank';link.rel='noopener noreferrer';contactLinks.append(link)}
 document.querySelector('#contact-pending').hidden=whatsapp.length>=8;
 if(import.meta.env.DEV&&(missingReviews||!whatsapp)){
- const warning=document.createElement('aside');warning.className='dev-warning';warning.setAttribute('role','status');warning.textContent=`Development only: ${missingReviews} unfilled reviews hidden. ${!whatsapp?'Add your contact details in public/site-config.json. ':''}Lifestyle assignment is provisional. Add confirmed client credits and URLs in public/edits.json.`;document.querySelector('main').append(warning);
+ const warning=document.createElement('aside');warning.className='dev-warning';warning.setAttribute('role','status');warning.textContent=`Development only: ${missingReviews} unfilled client records hidden. ${!whatsapp?'Add your contact details in public/site-config.json. ':''}The fitness-series Lifestyle assignment is provisional. Sample feedback is visibly labelled; replace it with the clients' actual words in public/testimonials.json.`;document.querySelector('main').append(warning);
 }
 
 import('./motion.js').then(({initMotion})=>initMotion(edits,motionDisabled)).catch(()=>{});

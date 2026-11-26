@@ -34,11 +34,14 @@ for (const [filename,[id,title,category]] of Object.entries(titles)) {
  const saved=previous.get(id)||{};
  edits.push({id,title:saved.title||title,category:saved.category||category,categoryConfirmed:saved.categoryConfirmed??(category!=='Lifestyle'),client:saved.client||null,clientUrl:saved.clientUrl||null,original:filename,duration:Math.round(seconds),width:Number(dims?.[1]||1080),height:Number(dims?.[2]||1920),poster:`/media/${id}.webp`,thumbnail:saved.thumbnail||null,thumbnailSmall:saved.thumbnailSmall||null,thumbnailStyle:saved.thumbnailStyle||null,coverTitle:saved.coverTitle||null,coverAccent:saved.coverAccent||null,mp4:`/media/${id}.mp4`,webm:`/media/${id}.webm`,preview:`/media/${id}-preview.mp4`,captions:saved.captions||null});
 }
+const mediaEdits=[...edits];
+// Client films use their dedicated preparation pipeline; retain their records.
+for(const saved of previous.values())if(!edits.some(edit=>edit.id===saved.id))edits.push(saved);
 await writeFile(path.join(root,'public/edits.json'),JSON.stringify(edits,null,2));
 await sharp(path.join(root,'Harshith.jpeg')).resize({width:900,withoutEnlargement:true}).webp({quality:85}).toFile(path.join(output,'harshith.webp'));
 await sharp(path.join(root,'Harshith.jpeg')).resize({width:480,withoutEnlargement:true}).webp({quality:82}).toFile(path.join(output,'harshith-480.webp'));
 let index=0;
-async function worker(){while(index<edits.length){const edit=edits[index++];const input=path.join(root,edit.original);console.log(`Preparing ${edit.original}`);
+async function worker(){while(index<mediaEdits.length){const edit=mediaEdits[index++];const input=path.join(root,edit.original);console.log(`Preparing ${edit.original}`);
  const base=['-threads','2','-i',input];
  const scale="scale=720:1280:force_original_aspect_ratio=decrease:force_divisible_by=2,setsar=1";
  const mp4=path.join(output,`${edit.id}.mp4`);

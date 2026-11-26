@@ -6,7 +6,7 @@ export function initMotion(edits,isDisabled){
  const sceneObserver=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('in-view',e.isIntersecting)),{threshold:.1});
  document.querySelectorAll('[data-motion-scene],.hero-visual').forEach(el=>sceneObserver.observe(el));
  const navigationObserver=new IntersectionObserver(entries=>{for(const entry of entries){if(!entry.isIntersecting)continue;document.querySelectorAll('.site-header nav a').forEach(link=>{if(link.hash===`#${entry.target.id}`)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')})}},{rootMargin:'-15% 0px -65% 0px'});
- document.querySelectorAll('#about,#work,#approach,#contact').forEach(el=>navigationObserver.observe(el));
+ document.querySelectorAll('#about,#clients,#work,#approach,#contact').forEach(el=>navigationObserver.observe(el));
  function splitWords(element){
   if(element.dataset.split)return element.querySelectorAll('.caption-word');element.dataset.split='true';
   const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT),nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
@@ -95,7 +95,7 @@ export function initMotion(edits,isDisabled){
  }
  // On phones, paint the portrait and content first. Load the choreography on
  // the first scroll/tap/key intent, before the visitor reaches the work.
- const activationEvents=['pointerdown','touchstart','wheel','keydown','scroll'];
+ const activationEvents=['pointerdown','touchstart','wheel','keydown'];
  const activate=()=>{if(activated)return;activated=true;firstRun=false;activationEvents.forEach(name=>window.removeEventListener(name,activate));setup()};
  document.addEventListener('click',event=>{
   if(cleanup||isDisabled()||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;

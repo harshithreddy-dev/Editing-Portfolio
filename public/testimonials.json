@@ -1,5 +1,35 @@
 [
-  {"name":"{{CLIENT_NAME}}","channel":"{{CHANNEL_NAME}}","channelUrl":"{{URL}}","avatar":"{{PATH}}","quote":"{{REAL_QUOTE_FROM_CLIENT}}","workedOn":"{{WHAT_I_DID}}","result":"{{OPTIONAL_REAL_METRIC}}","screenshot":"{{OPTIONAL_CHAT_SCREENSHOT_PATH}}","videoRef":"{{FILE_FROM_PORTFOLIO}}"},
-  {"name":"{{CLIENT_NAME}}","channel":"{{CHANNEL_NAME}}","channelUrl":"{{URL}}","avatar":"{{PATH}}","quote":"{{REAL_QUOTE_FROM_CLIENT}}","workedOn":"{{WHAT_I_DID}}","result":"{{OPTIONAL_REAL_METRIC}}","screenshot":"{{OPTIONAL_CHAT_SCREENSHOT_PATH}}","videoRef":"{{FILE_FROM_PORTFOLIO}}"},
+  {
+    "name": "Tejaswi Anumole",
+    "channel": "@tejaswi_anumole",
+    "channelUrl": "https://www.instagram.com/tejaswi_anumole/",
+    "avatar": null,
+    "initials": "TA",
+    "type": "Creator collaboration",
+    "description": "A day in Vietnam, told in little moments. A travel edit with expressive captions and a rhythm of its own.",
+    "quote": null,
+    "sampleQuote": "The edit brings the little moments together and gives the story a lovely flow. The captions add so much personality.",
+    "quoteStatus": "sample",
+    "workedOn": "Travel storytelling / Captions / Pacing",
+    "result": null,
+    "screenshot": null,
+    "videoRef": "tejaswi"
+  },
+  {
+    "name": "Pooja Sannidhi",
+    "channel": "@poojasannidhi_",
+    "channelUrl": "https://www.instagram.com/poojasannidhi_/",
+    "avatar": null,
+    "initials": "PS",
+    "type": "Brand collaboration",
+    "description": "A product story with room for the details. Clear cuts, close-up moments and captions that keep the message easy to follow.",
+    "quote": null,
+    "sampleQuote": "The video feels polished and easy to follow. The product details get their moment, and the captions keep the story clear.",
+    "quoteStatus": "sample",
+    "workedOn": "Product storytelling / Captions / Pacing",
+    "result": null,
+    "screenshot": null,
+    "videoRef": "pooja-sannidhi"
+  },
   {"name":"{{CLIENT_NAME}}","channel":"{{CHANNEL_NAME}}","channelUrl":"{{URL}}","avatar":"{{PATH}}","quote":"{{REAL_QUOTE_FROM_CLIENT}}","workedOn":"{{WHAT_I_DID}}","result":"{{OPTIONAL_REAL_METRIC}}","screenshot":"{{OPTIONAL_CHAT_SCREENSHOT_PATH}}","videoRef":"{{FILE_FROM_PORTFOLIO}}"}
 ]
