@@ -1,5 +1,11 @@
 # Build review
 
+## Feedback cleanup and Tejaswi thumbnail — 26 November 2026
+
+Removed the illustrative testimonial blocks, their sample labels and replacement notices. Pending client feedback now renders no review block or placeholder copy; actual verified quotes remain supported. Client identities, descriptions, Instagram links and videos remain visible. Tejaswi's client and gallery thumbnail now uses the full portrait frame at 9.5 seconds, with a new asset filename to avoid stale image caches. Full playback media and posters were not changed.
+
+Production build, media validation and JavaScript syntax checks passed. Local browser confirmed two client stories, zero feedback blocks, no removed sample wording, the new 9.5-second thumbnail path, no horizontal overflow and no browser errors.
+
 ## Client stories — 26 November 2026
 
 Added the owner's two new films and their supplied Instagram accounts: Tejaswi Anumole / `Teju akka.mp4` (Lifestyle) and Pooja Sannidhi / `Poojasannidhi.mp4` (Brand). A separate Clients section precedes the complete ten-edit gallery. Each client has a linked identity, a playable film and a review area. The requested example testimonials are explicitly labelled as sample wording and not client feedback. Actual `quote` fields remain null; the third unfilled client record remains hidden. Instagram profile fetching was unavailable, so no avatars, account statistics or further profile details were inferred.

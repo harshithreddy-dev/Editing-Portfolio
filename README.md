@@ -59,9 +59,9 @@ The Clients section pairs Tejaswi Anumole (`@tejaswi_anumole`) and Pooja Sannidh
 
 ## Testimonials
 
-`public/testimonials.json` retains exactly three records: two supplied client identities and one unfilled client slot. Client stories require a real `name`, `channel`, HTTPS `channelUrl` and matching `videoRef`. Actual quotes remain `null`. The requested sample wording lives separately in `sampleQuote` with `quoteStatus: "sample"`; the published page explicitly labels each as a sample and as not client feedback.
+`public/testimonials.json` retains exactly three records: two supplied client identities and one unfilled client slot. Client stories require a real `name`, `channel`, HTTPS `channelUrl` and matching `videoRef`. Actual quotes remain `null`, with `quoteStatus: "pending"`. No sample quotes, review notices or replacement messages are displayed.
 
-When an actual testimonial is supplied, copy it exactly into `quote` and set `quoteStatus: "verified"`. This replaces the sample treatment with the real quote and its attribution. Optional `result` and local `screenshot` appear only for verified feedback. Never add invented results or commit private screenshots without permission. Unfilled client identities stay hidden, and production never displays placeholder tokens or development warnings. The stories use editorial video pairings, with no carousel or star ratings.
+When an actual testimonial is supplied, copy it exactly into `quote` and set `quoteStatus: "verified"`. This reveals the real quote and its attribution. Optional `result` and local `screenshot` appear only for verified feedback. Never add invented results or commit private screenshots without permission. Unfilled client identities stay hidden, and production never displays placeholder tokens or development warnings. The stories use editorial video pairings, with no carousel or star ratings.
 
 ## Contact
 

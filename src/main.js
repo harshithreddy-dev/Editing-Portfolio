@@ -126,7 +126,7 @@ if(filled(config.email)&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(config.email)){const 
 if(safeUrl(config.instagram)){const link=document.createElement('a');link.href=safeUrl(config.instagram);link.textContent='Instagram';link.target='_blank';link.rel='noopener noreferrer';contactLinks.append(link)}
 document.querySelector('#contact-pending').hidden=whatsapp.length>=8;
 if(import.meta.env.DEV&&(missingReviews||!whatsapp)){
- const warning=document.createElement('aside');warning.className='dev-warning';warning.setAttribute('role','status');warning.textContent=`Development only: ${missingReviews} unfilled client records hidden. ${!whatsapp?'Add your contact details in public/site-config.json. ':''}The fitness-series Lifestyle assignment is provisional. Sample feedback is visibly labelled; replace it with the clients' actual words in public/testimonials.json.`;document.querySelector('main').append(warning);
+ const warning=document.createElement('aside');warning.className='dev-warning';warning.setAttribute('role','status');warning.textContent=`Development only: ${missingReviews} unfilled client records hidden. ${!whatsapp?'Add your contact details in public/site-config.json. ':''}The fitness-series Lifestyle assignment is provisional. Add real feedback from the clients' actual words in public/testimonials.json.`;document.querySelector('main').append(warning);
 }
 
 import('./motion.js').then(({initMotion})=>initMotion(edits,motionDisabled)).catch(()=>{});
