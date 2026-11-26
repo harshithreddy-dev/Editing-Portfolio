@@ -85,6 +85,11 @@ Mobile: stacked hero, shortened static/3D film strip, two-column work grid, stac
 - A click is always deliberate sound playback. Hover previews stay muted.
 - Only real reviews, metrics and channel links. Keep unknown information out of production.
 
+## Client stories
+Add a dedicated Clients section between the introduction and the complete edit gallery. Present Tejaswi's travel film and Pooja Sannidhi's product film as two large editorial pairings: vertical film, client name, canonical Instagram link, a grounded description of the work, and a review area. Alternate the composition on desktop; put the client identity before the film and the review after it on phones. Lilac identifies the creator story and warm yellow identifies the brand story. Use typographic initials instead of invented profile photos or logos.
+
+Keep actual client quotations separate from illustrative sample wording in the data. Each sample is visibly labelled "Sample testimonial" and "Illustrative wording — not client feedback" in the published layout, with no quotation attributed as real. No metrics, ratings or endorsements are invented. New Full HD playback is lazy and preserves the source aspect ratio and frame rate; no new media floats around the owner's portrait.
+
 ## Studio motion refinement — November 26
 Keep the ink, lilac, signal yellow, cobalt and paper palette and the serif/Anton caption signature. Replace the loose headline underline with a clean yellow emphasis; move the reading-progress line into the navigation so it does not cut across the viewport edge. Give the portrait an architectural fine-line backdrop, with no edits over the face.
 

@@ -6,4 +6,5 @@ dist/
 desktop.ini
 qa/
 !public/media/*.mp4
+!public/media/**/*.mp4
 !public/media/*.jpeg

@@ -1,5 +1,15 @@
 # Build review
 
+## Client stories — 26 November 2026
+
+Added the owner's two new films and their supplied Instagram accounts: Tejaswi Anumole / `Teju akka.mp4` (Lifestyle) and Pooja Sannidhi / `Poojasannidhi.mp4` (Brand). A separate Clients section precedes the complete ten-edit gallery. Each client has a linked identity, a playable film and a review area. The requested example testimonials are explicitly labelled as sample wording and not client feedback. Actual `quote` fields remain null; the third unfilled client record remains hidden. Instagram profile fetching was unavailable, so no avatars, account statistics or further profile details were inferred.
+
+Both new 4K originals were read only. Full HD H.264 playback preserves 1080 × 1920 proportions and the original 60fps. Tejaswi's longer film uses HLS fMP4 segments copied from its encode without further compression; the HLS bundle is lazy, and closing the player destroys streaming resources. Pooja Sannidhi uses an MP4 with a WebM alternative. All public files are below 25 MiB. Existing 33 source/prepared video hashes match the prior baseline.
+
+Reviewed the client pairings at desktop, 619px and 360px. No horizontal overflow. Both videos played with 1080 × 1920 dimensions and no CSS filter; Tejaswi reached readyState 4 across multiple segments. Tested Escape close, focus return, Brand filtering to Pooja Sannidhi, All restoration, canonical Instagram URLs, visible sample disclaimers and absence of placeholder tokens. Browser error logs were empty.
+
+Production build, syntax and media/manifest validation pass. Enlarged the new gallery credit tap targets after the first audit. Restricted deferred phone choreography to actual pointer, touch, wheel and keyboard intent. Final local mobile Lighthouse: **99 performance, 100 accessibility, 100 best practices, 100 SEO**, with **80ms total blocking time** (`qa/lighthouse-clients-final-mobile.json`). Scores vary by device and host.
+
 ## Cinematic glow edition — 26 November 2026
 
 Replaced the active comic covers with 16 responsive WebP still assets extracted from the original edits, with deliberate 9:16 focal crops and native serif/condensed poster typography. Removed both floating edit images and the WebGL video plane from the portrait. The hero contains one portrait image, no floating edit elements and no hero video; remaining chrome sculptures render behind the photo. Added low-opacity lilac/cobalt ambient light and soft edge glows without filtering video.

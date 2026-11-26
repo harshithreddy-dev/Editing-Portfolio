@@ -1,8 +1,8 @@
 # Harshith's portfolio
 
-Vite + vanilla JavaScript. Built in `C:\Portfolio` around the eight original edits and Harshith's portrait. Static output works on Vercel or Sites. The second edition introduces Harshith in a portrait-led hero and an About section before the work. Lilac surfaces, chrome forms, serif captions and condensed yellow words define the visual identity.
+Vite + vanilla JavaScript. Built in `C:\Portfolio` around ten supplied edits and Harshith's portrait. Static output works on Vercel or Sites. Harshith's portrait and introduction lead into two client stories, then the complete work gallery. Lilac surfaces, chrome forms, serif captions and condensed yellow words define the visual identity.
 
-GSAP/ScrollTrigger handles coordinated entrances, scroll depth, an editorial ribbon and word reveals. The current edition adds a five-blade editing-shutter transition for section navigation, an unfolding contact-sheet gallery, a horizontal aperture for the player, and an expanding rounded viewport for the breakdown. GSAP Flip animates filtering, while Lenis handles smooth scrolling. Phones show content immediately and load the richer choreography on the first scroll/tap/key intent. Three.js is dynamically loaded only for desktop hero visitors without reduced-motion or data-saving preferences; the remaining chrome sculptures sit behind the portrait and dispose offscreen. No floating edit images or video planes surround the face. A soft ambient lilac/blue glow spans the page without blurring content or video. Visitors can pause decorative motion with the fixed control; this preference lasts for the browser session. System reduced motion is always respected. Touch visitors have explicit muted-preview buttons.
+GSAP/ScrollTrigger handles coordinated entrances, scroll depth, an editorial ribbon and word reveals. The current edition uses a light scan inside the navigation, an unfolding contact-sheet gallery, a horizontal aperture for the player, and an expanding rounded viewport for the breakdown. GSAP Flip animates filtering, while Lenis handles smooth scrolling. Phones show content immediately and load the richer choreography on the first scroll/tap/key intent. Three.js is dynamically loaded only for desktop hero visitors without reduced-motion or data-saving preferences; the remaining chrome sculptures sit behind the portrait and dispose offscreen. No floating edit images or video planes surround the face. A soft ambient lilac/blue glow spans the page without blurring content or video. Visitors can pause decorative motion with the fixed control; this preference lasts for the browser session. System reduced motion is always respected. Touch visitors have explicit muted-preview buttons.
 
 ## Run
 
@@ -28,8 +28,10 @@ Open the Local URL printed by Vite. `npm run build` creates `dist`; `npm run pre
 | Tony&Banner.mp4 | Stark meets Banner | Marvel |
 | 90day-intro-final.mp4 | A new chapter | Lifestyle (provisional) |
 | BND x BKU.mp4 | BND × BKU | Film (confirmed by owner) |
+| Teju akka.mp4 | Vietnam, day one — Tejaswi Anumole | Lifestyle / creator |
+| Poojasannidhi.mp4 | Pooja Sannidhi — a brand story | Brand |
 
-The originals contain landscape, square and portrait exports. Full playback and hover previews preserve their complete frames. The current cinematic thumbnail assets use deliberate vertical crops from the originals and native HTML/CSS title typography. Brand has an honest empty state until a Brand edit is supplied. Earth616Daily is a known client from the brief; individual file credits await confirmation and are not guessed.
+The originals contain landscape, square and portrait exports. Full playback and hover previews preserve their complete frames. Cinematic covers use stills from the originals and native HTML/CSS title typography. The two newly supplied client films have confirmed Instagram credits; older individual client credits are not guessed.
 
 ## Add or change edits
 
@@ -51,13 +53,15 @@ Artwork was created with the built-in ImageGen tool. Final prompts are recorded 
 
 ## Client Instagram pages
 
-When the owner provides a client's page, put the confirmed channel name in `client` and the complete HTTPS Instagram URL in `clientUrl` on **that client's edits**. The credit becomes a linked channel name automatically. Do not guess account handles, attribute personal edits to clients, or embed a live Instagram feed that adds tracking and slows the page. No Instagram pages were supplied at build time.
+The Clients section pairs Tejaswi Anumole (`@tejaswi_anumole`) and Pooja Sannidhi (`@poojasannidhi_`) with the films confirmed by the owner. Canonical Instagram links omit tracking parameters. No account statistics, profile photos or live embeds are invented or loaded.
+
+`node scripts/prepare-client-media.mjs` prepares just these two films, preserving the original 4K files. Playback uses Full HD H.264 at the original 60fps. Pooja Sannidhi has an MP4 and WebM; the longer Tejaswi film uses fMP4 HLS segments copied from its Full HD encode without further compression. HLS support loads only after opening that film, uses native playback on Safari and a lazy HLS.js light bundle elsewhere. Closing the player destroys the stream and cancels pending playback. Every public asset is below 25 MiB. Ignored local masters remain in `qa/client-stills`.
 
 ## Testimonials
 
-`public/testimonials.json` contains exactly three placeholder records with the requested fields. Replace each with the client's exact, unedited words. Required for publication in the page: real `name`, `channel`, HTTPS `channelUrl`, a local `avatar` path such as `/clients/avatar.webp`, real `quote`, and a matching `videoRef` (edit ID or original filename). Supply the real `workedOn` description when available. Optional `result` and `screenshot` are omitted from the page if empty or still placeholders. Screenshot files belong in `public/clients`; use a local `/clients/...` path. Never commit private chat screenshots without permission.
+`public/testimonials.json` retains exactly three records: two supplied client identities and one unfilled client slot. Client stories require a real `name`, `channel`, HTTPS `channelUrl` and matching `videoRef`. Actual quotes remain `null`. The requested sample wording lives separately in `sampleQuote` with `quoteStatus: "sample"`; the published page explicitly labels each as a sample and as not client feedback.
 
-Unfilled or incomplete reviews are not rendered. The entire section disappears when no reviews are ready. Development shows a visible warning. Production never renders placeholder tokens or the development warning. Real reviews appear in three varied editorial rows, each paired with the actual matching video; no carousel or stars.
+When an actual testimonial is supplied, copy it exactly into `quote` and set `quoteStatus: "verified"`. This replaces the sample treatment with the real quote and its attribution. Optional `result` and local `screenshot` appear only for verified feedback. Never add invented results or commit private screenshots without permission. Unfilled client identities stay hidden, and production never displays placeholder tokens or development warnings. The stories use editorial video pairings, with no carousel or star ratings.
 
 ## Contact
 
