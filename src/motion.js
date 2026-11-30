@@ -6,7 +6,7 @@ export function initMotion(edits,isDisabled){
  const sceneObserver=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('in-view',e.isIntersecting)),{threshold:.1});
  document.querySelectorAll('[data-motion-scene],.hero-visual').forEach(el=>sceneObserver.observe(el));
  const navigationObserver=new IntersectionObserver(entries=>{for(const entry of entries){if(!entry.isIntersecting)continue;document.querySelectorAll('.site-header nav a').forEach(link=>{if(link.hash===`#${entry.target.id}`)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')})}},{rootMargin:'-15% 0px -65% 0px'});
- document.querySelectorAll('#about,#clients,#results,#work,#approach,#packages,#contact').forEach(el=>navigationObserver.observe(el));
+ document.querySelectorAll('#about,#results,#work,#approach,#packages,#contact').forEach(el=>navigationObserver.observe(el));
  function splitWords(element){
   if(element.dataset.split)return element.querySelectorAll('.caption-word');element.dataset.split='true';
   const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT),nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);

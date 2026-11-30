@@ -1,5 +1,4 @@
-import {renderClientStories} from "./clients.js";
-import {emailHref,emailIsPlaceholder} from "./contact.js";
+import {CONTACT_EMAIL,emailHref,gmailHref,emailIsPlaceholder} from "./contact.js";
 import './style.css';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -23,7 +22,7 @@ const filled = value => typeof value === 'string' && value.trim() && !value.incl
 const safeUrl = value => {try {const url=new URL(value);return ['https:','http:'].includes(url.protocol)?url.href:null}catch{return null}};
 const localPath = value => filled(value) && value.startsWith('/') && !value.startsWith('//') ? value : null;
 const esc = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const [edits, reviews, config] = await Promise.all(['edits','testimonials','site-config'].map(async name=>{const r=await fetch(`/${name}.json`);if(!r.ok)throw new Error(`Unable to load ${name}`);return r.json()}));
+const [edits, config] = await Promise.all(['edits','site-config'].map(async name=>{const r=await fetch(`/${name}.json`);if(!r.ok)throw new Error(`Unable to load ${name}`);return r.json()}));
 const grid = document.querySelector('#work-grid');
 const formatTime = seconds => `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;
 
@@ -132,7 +131,6 @@ document.querySelector('#close-player').addEventListener('click',()=>dialog.clos
 dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()}});
 dialog.addEventListener('close',()=>{playerGeneration++;stream?.destroy();stream=null;player.pause();player.removeAttribute('src');player.replaceChildren();player.load();document.body.style.overflow='';lastTrigger?.focus({preventScroll:true});window.dispatchEvent(new Event('portfolio:player-close'))});
 
-const missingReviews=renderClientStories(reviews,edits);
 
 const whatsapp=filled(config.whatsapp)?config.whatsapp.replace(/\D/g,''):'';
 document.querySelectorAll('.contact-whatsapp').forEach(link=>{
@@ -140,12 +138,35 @@ document.querySelectorAll('.contact-whatsapp').forEach(link=>{
  else {link.setAttribute('aria-disabled','true');link.setAttribute('aria-label','Message me on WhatsApp — contact details coming soon');link.addEventListener('click',event=>{event.preventDefault();document.querySelector('#contact').scrollIntoView({behavior:reduced.matches?'instant':'smooth'})})}
 });
 document.querySelectorAll('[data-email]').forEach(link=>{link.href=emailHref(link.dataset.email)});
+// Desktop: many visitors have no desktop mail app, so a bare mailto: does nothing.
+// Offer Gmail, the mail app, or copying the address. Phones go straight to mailto:.
+const emailDialog=document.querySelector('#email-dialog');emailDialog.dataset.lenisPrevent='';
+const emailStatus=document.querySelector('#email-status');
+const touchFirst=matchMedia('(pointer:coarse)');
+document.querySelector('#email-address').textContent=CONTACT_EMAIL;
+let emailTrigger=null;
+document.addEventListener('click',event=>{
+ const link=event.target.closest('[data-email]');
+ if(!link||touchFirst.matches||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
+ event.preventDefault();emailTrigger=link;
+ document.querySelector('#email-gmail').href=gmailHref(link.dataset.email);
+ document.querySelector('#email-app').href=emailHref(link.dataset.email);
+ emailStatus.textContent='';emailDialog.showModal();
+});
+document.querySelector('#close-email').addEventListener('click',()=>emailDialog.close());
+document.querySelectorAll('#email-gmail,#email-app').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>emailDialog.close(),150)));
+emailDialog.addEventListener('click',event=>{if(event.target===emailDialog){const r=emailDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)emailDialog.close()}});
+emailDialog.addEventListener('close',()=>emailTrigger?.focus({preventScroll:true}));
+document.querySelector('#email-copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(CONTACT_EMAIL);emailStatus.textContent='Copied. Paste it into any email app.'}
+ catch{const range=document.createRange();range.selectNodeContents(document.querySelector('#email-address'));const sel=getSelection();sel.removeAllRanges();sel.addRange(range);emailStatus.textContent='Selected. Press Ctrl+C (or Cmd+C) to copy.'}
+});
 const contactLinks=document.querySelector('#contact-links');
 if(safeUrl(config.instagram)){const link=document.createElement('a');link.href=safeUrl(config.instagram);link.textContent='Instagram';link.target='_blank';link.rel='noopener noreferrer';contactLinks.append(link)}
 document.querySelector('#contact-pending').hidden=whatsapp.length>=8;
 if(import.meta.env.DEV&&emailIsPlaceholder())console.warn('Development only: set CONTACT_EMAIL in src/contact.js. The Email me buttons use a placeholder address.');
-if(import.meta.env.DEV&&(missingReviews||!whatsapp)){
- const warning=document.createElement('aside');warning.className='dev-warning';warning.setAttribute('role','status');warning.textContent=`Development only: ${missingReviews} unfilled client records hidden. ${!whatsapp?'Add your contact details in public/site-config.json. ':''}The fitness-series Lifestyle assignment is provisional. Add real feedback from the clients' actual words in public/testimonials.json.`;document.querySelector('main').append(warning);
+if(import.meta.env.DEV&&!whatsapp){
+ const warning=document.createElement('aside');warning.className='dev-warning';warning.setAttribute('role','status');warning.textContent='Development only: add your WhatsApp number in public/site-config.json.';document.querySelector('main').append(warning);
 }
 
 import('./motion.js').then(({initMotion})=>initMotion(edits,motionDisabled)).catch(()=>{});
