@@ -8,12 +8,12 @@ const root = process.cwd();
 const output = path.join(root, 'public/media');
 await mkdir(output, {recursive:true});
 const titles = {
- 'IRONMAN-FINAL.mp4':['iron-man','Iron Man','Marvel'],
- 'TonyStark-Final.mp4':['tony-stark','The mind of Tony Stark','Marvel'],
- 'Wanda.mp4':['wanda','The Scarlet Witch','Marvel'],
- 'Dr Strange.mp4':['dr-strange','Doctor Strange','Marvel'],
- 'Thor.mp4':['thor','The God of Thunder','Marvel'],
- 'Tony&Banner.mp4':['tony-banner','Stark meets Banner','Marvel'],
+ 'IRONMAN-FINAL.mp4':['iron-man','Iron Man','Film & Fandom'],
+ 'TonyStark-Final.mp4':['tony-stark','The mind of Tony Stark','Film & Fandom'],
+ 'Wanda.mp4':['wanda','The Scarlet Witch','Film & Fandom'],
+ 'Dr Strange.mp4':['dr-strange','Doctor Strange','Film & Fandom'],
+ 'Thor.mp4':['thor','The God of Thunder','Film & Fandom'],
+ 'Tony&Banner.mp4':['tony-banner','Stark meets Banner','Film & Fandom'],
  '90day-intro-final.mp4':['90-day','A new chapter','Lifestyle'],
  'BND x BKU.mp4':['bnd-bku','BND × BKU','Film'],
 };
@@ -37,6 +37,9 @@ for (const [filename,[id,title,category]] of Object.entries(titles)) {
 const mediaEdits=[...edits];
 // Client films use their dedicated preparation pipeline; retain their records.
 for(const saved of previous.values())if(!edits.some(edit=>edit.id===saved.id))edits.push(saved);
+// Keep the hand-edited order of edits.json (placeholders included); new edits go last.
+const order=[...previous.keys()],rank=id=>{const i=order.indexOf(id);return i<0?order.length:i};
+edits.sort((a,b)=>rank(a.id)-rank(b.id));
 await writeFile(path.join(root,'public/edits.json'),JSON.stringify(edits,null,2));
 await sharp(path.join(root,'Harshith.jpeg')).resize({width:900,withoutEnlargement:true}).webp({quality:85}).toFile(path.join(output,'harshith.webp'));
 await sharp(path.join(root,'Harshith.jpeg')).resize({width:480,withoutEnlargement:true}).webp({quality:82}).toFile(path.join(output,'harshith-480.webp'));

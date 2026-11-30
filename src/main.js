@@ -1,4 +1,5 @@
 import {renderClientStories} from "./clients.js";
+import {emailHref,emailIsPlaceholder} from "./contact.js";
 import './style.css';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -26,7 +27,15 @@ const [edits, reviews, config] = await Promise.all(['edits','testimonials','site
 const grid = document.querySelector('#work-grid');
 const formatTime = seconds => `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;
 
+// Placeholder edits ("placeholder": true in edits.json) reuse the card shell
+// with a gray "Coming soon" frame. Swap in real media fields to replace one.
+function placeholderCard(edit){
+ const article=document.createElement('article');article.className='work-card is-placeholder';article.dataset.category=edit.category;article.dataset.id=edit.id;
+ article.innerHTML=`<div class="video-frame placeholder-frame" role="img" aria-label="${esc(edit.title)}: coming soon"><span class="tile-top"><span>${esc(edit.category)}</span><span>Soon</span></span><span class="placeholder-label" aria-hidden="true">Coming soon</span></div><h3>${esc(edit.title)}</h3><p>${esc(edit.category)} edit</p>`;
+ return article;
+}
 function card(edit){
+ if(edit.placeholder)return placeholderCard(edit);
  const article=document.createElement('article');article.className='work-card';article.dataset.category=edit.category;article.dataset.id=edit.id;
  const thumbnailSet=localPath(edit.thumbnailSmall)&&localPath(edit.thumbnail)?`srcset="${esc(edit.thumbnailSmall)} 360w, ${esc(edit.thumbnail)} 720w" sizes="(max-width:820px) 44vw, 22vw"`:'';
  if(edit.thumbnailStyle==='cinematic')article.classList.add('cinematic-card');
@@ -37,8 +46,17 @@ function card(edit){
  return article;
 }
 edits.forEach(edit=>grid.append(card(edit)));
-document.querySelector('[data-filter="All"] span').textContent=String(edits.length).padStart(2,'0');
-function updateCount(){const count=[...grid.children].filter(c=>!c.hidden).length;document.querySelector('.work-count').textContent=`${count} ${count===1?'edit':'edits'} / sound on when you press play`;document.querySelector('.empty-work').hidden=count>0}
+// "Recent edits" strip under the hero: list the edit IDs from edits.json here.
+const RECENT_EDIT_IDS=['tejaswi','pooja-sannidhi','90-day'];
+const recentGrid=document.querySelector('#recent-grid');
+for(const id of RECENT_EDIT_IDS){const edit=edits.find(e=>e.id===id&&!e.placeholder);if(edit)recentGrid.append(card(edit))}
+document.querySelector('#recent').hidden=!recentGrid.children.length;
+document.querySelector('[data-filter="All"] span').textContent=String(edits.filter(e=>!e.placeholder).length).padStart(2,'0');
+function updateCount(){
+ const visible=[...grid.children].filter(c=>!c.hidden),count=visible.filter(c=>!c.classList.contains('is-placeholder')).length;
+ document.querySelector('.work-count').textContent=count?`${count} ${count===1?'edit':'edits'} / sound on when you press play`:visible.length?'New edits coming soon':'';
+ document.querySelector('.empty-work').hidden=visible.length>0;
+}
 updateCount();
 
 // Each service has a small, usable graphic study. Hover is an enhancement;
@@ -121,10 +139,11 @@ document.querySelectorAll('.contact-whatsapp').forEach(link=>{
  if(whatsapp.length>=8){link.href=`https://wa.me/${whatsapp}?text=${encodeURIComponent("Hey Harshith! I'd like to talk about an edit.")}`;link.target='_blank';link.rel='noopener noreferrer'}
  else {link.setAttribute('aria-disabled','true');link.setAttribute('aria-label','Message me on WhatsApp — contact details coming soon');link.addEventListener('click',event=>{event.preventDefault();document.querySelector('#contact').scrollIntoView({behavior:reduced.matches?'instant':'smooth'})})}
 });
+document.querySelectorAll('[data-email]').forEach(link=>{link.href=emailHref(link.dataset.email)});
 const contactLinks=document.querySelector('#contact-links');
-if(filled(config.email)&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(config.email)){const link=document.createElement('a');link.href=`mailto:${config.email}`;link.textContent='Email me';contactLinks.append(link)}
 if(safeUrl(config.instagram)){const link=document.createElement('a');link.href=safeUrl(config.instagram);link.textContent='Instagram';link.target='_blank';link.rel='noopener noreferrer';contactLinks.append(link)}
 document.querySelector('#contact-pending').hidden=whatsapp.length>=8;
+if(import.meta.env.DEV&&emailIsPlaceholder())console.warn('Development only: set CONTACT_EMAIL in src/contact.js. The Email me buttons use a placeholder address.');
 if(import.meta.env.DEV&&(missingReviews||!whatsapp)){
  const warning=document.createElement('aside');warning.className='dev-warning';warning.setAttribute('role','status');warning.textContent=`Development only: ${missingReviews} unfilled client records hidden. ${!whatsapp?'Add your contact details in public/site-config.json. ':''}The fitness-series Lifestyle assignment is provisional. Add real feedback from the clients' actual words in public/testimonials.json.`;document.querySelector('main').append(warning);
 }

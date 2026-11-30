@@ -4,6 +4,8 @@ const edits=JSON.parse(await readFile('public/edits.json','utf8'));
 const ids=new Set();
 for(const edit of edits){
  assert(!ids.has(edit.id),`Duplicate edit ID: ${edit.id}`);ids.add(edit.id);
+ // Placeholder cards ("Coming soon") have no media yet.
+ if(edit.placeholder){assert(edit.title&&edit.category,`Missing placeholder metadata: ${edit.id}`);continue}
  assert(edit.title&&edit.category&&edit.duration>0,`Missing edit metadata: ${edit.id}`);
  if(edit.thumbnail){assert(edit.thumbnail.startsWith('/media/')&&!edit.thumbnail.includes('..'),`Invalid thumbnail: ${edit.id}`);assert((await stat(`public${edit.thumbnail}`)).size>0,`Missing thumbnail: ${edit.id}`)}
  if(edit.thumbnailSmall){assert(edit.thumbnailSmall.startsWith('/media/')&&!edit.thumbnailSmall.includes('..'),`Invalid responsive thumbnail: ${edit.id}`);assert((await stat(`public${edit.thumbnailSmall}`)).size>0,`Missing responsive thumbnail: ${edit.id}`)}
