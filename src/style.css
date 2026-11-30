@@ -361,3 +361,87 @@ html.intro .intro-slate{display:grid;place-items:center;position:fixed;inset:0;z
 a.quote-handle:hover span[aria-hidden]{transform:translate(2px,-2px)}
 @media(prefers-reduced-motion:reduce){html.intro .intro-slate{display:none}}
 body.motion-paused .intro-slate{display:none!important}
+
+/* ===== Mobile decluttering ===== */
+/* Results now sits right after the hero */
+.results-section{padding-top:80px}
+@media(max-width:820px){
+ /* Motion toggle: small icon button instead of a pill over the content */
+ .motion-toggle{width:40px;height:40px;padding:0;justify-content:center;border-radius:50%;bottom:16px;right:14px;opacity:.9}
+ .motion-toggle .motion-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .motion-icon{font-size:13px}
+ /* Client stories: small film beside the copy instead of a full-screen video */
+ .client-film-caption{display:none}
+}
+@media(max-width:560px){
+ .client-story,.client-story[data-client=pooja-sannidhi]{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:18px;row-gap:20px;padding:28px 0 34px}
+ .client-identity,.client-story[data-client=pooja-sannidhi] .client-identity{grid-column:1/-1;grid-row:1}
+ .client-film,.client-story[data-client=pooja-sannidhi] .client-film{grid-column:1;grid-row:2;width:100%;max-width:none;justify-self:stretch;padding-left:6px}
+ .client-story-copy,.client-story[data-client=pooja-sannidhi] .client-story-copy{grid-column:2;grid-row:2;align-self:center}
+ .client-film-button,.client-film:before,.client-story[data-client=pooja-sannidhi] .client-film-button,.client-story[data-client=pooja-sannidhi] .client-film:before{border-radius:60px 12px 12px}
+ .client-film:before{inset:8px 8px 8px 0}
+ .client-film-meta{font-size:7px;left:9px;right:9px;top:14px}
+ .client-film-meta>span{padding:4px 6px}
+ .client-film-play{font-size:0;left:10px;bottom:12px;gap:0}
+ .client-film-play>span{width:32px;height:32px;font-size:9px}
+ .client-description{font-size:12px;line-height:1.75}
+ .client-scope{font-size:9px;margin-top:12px;padding-bottom:0;border-bottom:0}
+ .client-identity h3{font-size:27px}
+ .client-stories{margin-top:26px}
+}
+@media(max-width:640px){
+ /* Results: one headline stat + two side by side */
+ .stat-grid{grid-template-columns:1fr 1fr;gap:12px}
+ .stat-card:first-child{grid-column:1/-1}
+ .stat-card{padding:20px 18px 18px;border-radius:16px}
+ .stat-value strong{font-size:46px}
+ .stat-card:first-child .stat-value strong{font-size:70px}
+ .stat-label{font-size:14px;margin-top:10px;line-height:1.35}
+ .stat-graphic{width:78px;margin-bottom:6px}
+ .stat-card:first-child .stat-graphic{width:120px}
+ .channel-row{margin-top:24px;gap:12px}
+}
+@media(max-width:480px){
+ .section-pad{padding-block:60px}
+ .work-section{padding-top:64px;padding-bottom:60px}
+ .results-section{padding-top:56px}
+ .section-heading{margin-bottom:26px;gap:14px}
+ .caption-heading{font-size:46px}
+ /* Hero: smaller portrait so the buttons land on the first screen; drop decorative extras */
+ .hero{padding-top:100px}
+ .hero-visual{height:238px}
+ .hero-portrait{width:50%;left:25%;top:6px}
+ .hero-portrait figcaption{font-size:12px;padding:10px 8px}
+ .caption-title{margin-top:16px;font-size:clamp(50px,13vw,60px)}
+ .hero-description{margin-top:12px}
+ .hero-actions{margin-top:20px;gap:12px}
+ .hero-actions .button{min-height:50px;padding-block:14px}
+ .hero-footnote,.hero-footer{display:none}
+ /* Recent edits */
+ .recent-strip{padding-top:44px;padding-bottom:44px;gap:20px}
+ .recent-head>p:not(.eyebrow){margin:10px 0 14px}
+ .recent-title{font-size:42px}
+ /* Work grid: even rows, one-line scrolling filters, no extra links */
+ .gallery-ruler{display:none}
+ .filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-6vw;padding:2px 6vw 4px;scrollbar-width:none}
+ .filters::-webkit-scrollbar{display:none}
+ .filters button{flex-shrink:0}
+ .work-card:nth-child(even){padding-top:0}
+ .work-card:before,.work-card:nth-child(even):before{top:-5px}
+ .preview-toggle{display:none!important}
+ /* Services: keep the list, drop the large illustration */
+ .services{gap:26px}
+ .studio-preview{display:none}
+ /* Testimonials, approach, packages */
+ .quotes-section{padding-top:20px}
+ .quote-card{padding:24px 22px;gap:16px}
+ .quote-mark{font-size:56px;height:26px}
+ .breakdown{padding-block:46px}
+ .packages-section{padding-top:48px}
+ .package-grid{gap:18px}
+ .package-card{padding:26px 20px 22px}
+ .package-price{margin:12px 0 16px}
+ .package-card ul{gap:9px;margin-bottom:22px}
+ .feature-marquee{margin-top:10px}
+ .contact{padding-block:48px}
+}
